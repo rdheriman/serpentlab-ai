@@ -1,0 +1,56 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+# Node and tool caches
+node_modules/
+.npm/
+.vite/
+*.tsbuildinfo
+.cache/
+coverage/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Local experiments and MLflow
+/data/local/
+/artifacts/local/
+/artifacts/checkpoints/
+/results/
+/runs/
+/outputs/
+mlruns/
+mlartifacts/
+mlflow.db*
+*.log
+
+# Editors and backups
+.vscode/*
+!.vscode/settings.json
+.idea/
+.DS_Store
+*~
+*.swp
+*.bak
+*.backup
+backups/

@@ -1,0 +1,24 @@
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #102c2a, #071315 70%);
+  color: #edfdf7;
+  font-family: system-ui, sans-serif;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: clamp(1.5rem, 8vw, 4rem);
+  letter-spacing: -0.05em;
+}
+
+h1::before {
+  content: "";
+  width: 1.15em;
+  aspect-ratio: 1;
+  background: url("/serpentlab.svg") center / contain no-repeat;
+}
