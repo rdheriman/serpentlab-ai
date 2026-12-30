@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2560" height="1440" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">SerpentLab AI • Architecture de la V1</title>
+  <desc id="desc">Du simulateur au navigateur, lire de gauche à droite en haut, puis de droite à gauche en bas. Le suivi se fait à la demande. Il ne relance aucun entraînement.</desc>
+  <defs>
+    <style>
+      text{font-family:Lato,Arial,sans-serif;fill:#f2f7fc}
+      .brand{font-weight:900;font-size:23px}.title{font-weight:900;font-size:35px}
+      .cap{font-size:14px;letter-spacing:1.8px;font-weight:800;fill:#b8c9da}
+      .head{font-size:22px;font-weight:900}.body{font-size:17px;fill:#d9e5f2}
+      .em{font-weight:800;fill:#f7fbff}.num{font-size:16px;font-weight:900;fill:#091823}
+      .mint{color:#63ebbb}.blue{color:#79c6ff}.gold{color:#ffca83}
+      .mark{fill:currentColor}.ico{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+      .wire{stroke:#a6bdce;stroke-width:2.4;fill:none;marker-end:url(#tip)}
+      .key{font-size:16px;font-weight:700;fill:#d3dfeb}
+    </style>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#091924"/><stop offset="1" stop-color="#0b1120"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="0.95" fill="#264059"/>
+    </pattern>
+    <marker id="tip" orient="auto" refX="6" refY="4" markerWidth="8" markerHeight="8">
+      <path d="M1 1 6 4 1 7" stroke="#a6bdce" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <g id="panel">
+      <rect width="368" height="216" rx="17" fill="#112337" stroke="#31465c" stroke-width="1.3"/>
+      <rect x="20" y="19" width="36" height="30" rx="9" class="mark"/>
+      <path d="M20 66H348" stroke="#30475e"/>
+    </g>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#dots)" opacity=".57"/>
+  <g id="masthead">
+    <g transform="translate(42 21) scale(.62)">
+      <path d="M10 54h33a11 11 0 0 0 0-22H21a11 11 0 0 1 0-22h17" fill="none" stroke="#60efaf" stroke-width="10" stroke-linecap="round"/>
+      <rect x="29" y="3" width="15" height="14" rx="5" fill="#60efaf"/>
+      <circle cx="38" cy="8" r="2" fill="#071315"/>
+      <rect x="51" y="6" width="8" height="8" rx="2" fill="#ff9975"/>
+    </g>
+    <text class="brand" x="92" y="49">SerpentLab <tspan fill="#63ebbb">AI</tspan></text>
+    <text class="cap" x="1236" y="47" text-anchor="end">ARCHITECTURE  /  V1</text>
+    <text x="44" y="104" class="title">Du simulateur au jeu en ligne</text>
+    <text x="1236" y="100" text-anchor="end" class="body">DQN sur CPU   ·   57 entrées   ·   3 actions</text>
+  </g>
+  <g id="flow">
+    <path class="wire" d="M418 247H448"/><path class="wire" d="M830 247H860"/>
+    <path class="wire" d="M1052 362V392"/>
+    <path class="wire" d="M862 507H832"/><path class="wire" d="M450 507H420"/>
+  </g>
+  <g id="training" transform="translate(44 139)" class="mint">
+    <use xlink:href="#panel"/>
+    <text x="28" y="40" class="num">01</text>
+    <text x="69" y="42" class="head">Entraînement</text>
+    <g class="ico" transform="translate(317 20)">
+      <rect x="1" y="1" width="28" height="28" rx="6"/>
+      <path d="M7 22h11a3.5 3.5 0 0 0 0-7h-6a3.5 3.5 0 0 1 0-7h4"/><circle cx="22" cy="8" r="1"/>
+    </g>
+    <text class="body" x="20" y="94">
+      <tspan x="20">Simulations en mémoire · Gymnasium</tspan>
+      <tspan x="20" dy="24">DQN · PyTorch et Stable-Baselines3</tspan>
+      <tspan x="20" dy="24">CPU · suivi des expériences MLflow</tspan>
+      <tspan x="20" dy="29">Pilote DVC · 100 épisodes</tspan>
+      <tspan x="20" dy="24" class="em">Campagne V1 · 12 002 épisodes</tspan>
+    </text>
+  </g>
+  <g id="evaluation" transform="translate(456 139)" class="mint">
+    <use xlink:href="#panel"/>
+    <text x="28" y="40" class="num">02</text>
+    <text x="69" y="42" class="head">Évaluation</text>
+    <g class="ico" transform="translate(317 20)">
+      <path d="M2 2v26h27M9 22v-6m8 6V9m8 13V4"/>
+    </g>
+    <text class="body" x="20" y="94">
+      <tspan x="20">Validation · 90 parties par jalon</tspan>
+      <tspan x="20" dy="24" class="em">Sélection de G11000</tspan>
+      <tspan x="20" dy="24">Test figé · 300 parties par agent</tspan>
+      <tspan x="20" dy="29">Exports ONNX et données JSON</tspan>
+      <tspan x="20" dy="24">25 fichiers vérifiés par SHA-256</tspan>
+    </text>
+  </g>
+  <g id="ci" transform="translate(868 139)" class="blue">
+    <use xlink:href="#panel"/>
+    <text x="28" y="40" class="num">03</text>
+    <text x="69" y="42" class="head">Dépôt et intégration</text>
+    <g class="ico" transform="translate(317 20)">
+      <circle cx="6" cy="5" r="3.3"/><circle cx="6" cy="25" r="3.3"/><circle cx="24" cy="5" r="3.3"/>
+      <path d="M6 9v12M24 9c0 11-18 3-18 12"/>
+    </g>
+    <text class="body" x="20" y="94">
+      <tspan x="20" class="em">GitHub Actions · 5 contrôles</tspan>
+      <tspan x="20" dy="24">1 à 3 en parallèle · Python et V1,</tspan>
+      <tspan x="20" dy="24">build Web et construction Docker</tspan>
+      <tspan x="20" dy="29">4 · Parité ONNX dans Chromium</tspan>
+      <tspan x="20" dy="24">5 · Test du paquet avec l’image CPU</tspan>
+    </text>
+  </g>
+  <g id="package" transform="translate(868 399)" class="blue">
+    <use xlink:href="#panel"/>
+    <text x="28" y="40" class="num">04</text>
+    <text x="69" y="42" class="head">Publication protégée</text>
+    <g class="ico" transform="translate(317 20)">
+      <path d="m15 1 13 7v14l-13 7-13-7V8zM2 8l13 7 13-7M15 15v14M9 4l13 7"/>
+    </g>
+    <text class="body" x="20" y="94">
+      <tspan x="20" class="em">6ᵉ job · sur demande depuis main</tspan>
+      <tspan x="20" dy="24">Après les cinq contrôles réussis,</tspan>
+      <tspan x="20" dy="24">Render reconstruit l’image Docker</tspan>
+      <tspan x="20" dy="29">au SHA choisi. Le job vérifie le SHA</tspan>
+      <tspan x="20" dy="24">et une prédiction de l’API Render.</tspan>
+    </text>
+  </g>
+  <g id="publication" transform="translate(456 399)" class="blue">
+    <use xlink:href="#panel"/>
+    <text x="28" y="40" class="num">05</text>
+    <text x="69" y="42" class="head">Space et jeu</text>
+    <g class="ico" transform="translate(317 20)">
+      <rect x="1" y="3" width="28" height="24" rx="4"/><path d="M1 10h28M7 6.5h1M13 14l7 4-7 4z"/>
+    </g>
+    <text class="body" x="20" y="94">
+      <tspan x="20">Une fois l’API validée, le même job</tspan>
+      <tspan x="20" dy="24">publie le paquet Web testé sur le</tspan>
+      <tspan x="20" dy="24">Space statique Hugging Face.</tspan>
+      <tspan x="20" dy="29" class="em">Inférence ONNX dans le navigateur</tspan>
+      <tspan x="20" dy="24">Contrôle FastAPI facultatif en pause</tspan>
+    </text>
+  </g>
+  <g id="supervision" transform="translate(44 399)" class="gold">
+    <use xlink:href="#panel"/>
+    <text x="28" y="40" class="num">06</text>
+    <text x="69" y="42" class="head">Supervision</text>
+    <g class="ico" transform="translate(317 20)">
+      <circle cx="13" cy="13" r="11"/><path d="m21 21 8 8M7 13l4 4 8-9"/>
+    </g>
+    <text class="body" x="20" y="94">
+      <tspan x="20" class="em">Contrôles à la demande</tspan>
+      <tspan x="20" dy="24">Versions, actions, Q et latences</tspan>
+      <tspan x="20" dy="24">Rapport hors ligne · HTML et JSON</tspan>
+      <tspan x="20" dy="29">Régression · décision humaine</tspan>
+      <tspan x="20" dy="24">Aucun réentraînement automatique</tspan>
+    </text>
+  </g>
+  <g id="legend">
+    <path d="M44 646H1236" stroke="#32475b"/>
+    <circle cx="50" cy="681" r="6" fill="#63ebbb"/><text class="key" x="66" y="687">Expérimentation locale</text>
+    <circle cx="289" cy="681" r="6" fill="#79c6ff"/><text class="key" x="305" y="687">Intégration et livraison</text>
+    <circle cx="534" cy="681" r="6" fill="#ffca83"/><text class="key" x="550" y="687">Supervision humaine</text>
+    <path class="wire" d="M998 681h32"/><text class="key" x="1047" y="687">Ordre des opérations</text>
+  </g>
+</svg>

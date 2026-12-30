@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'"
+    />
+    <title>SerpentLab AI · Fiche de remise</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #eef3f6;
+        color: #14283b;
+        font:
+          16px/1.48 system-ui,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      main {
+        max-width: 1072px;
+        margin: auto;
+        padding: 24px;
+      }
+      header {
+        background: #0d2032;
+        color: white;
+        border-radius: 20px;
+        padding: 24px 30px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .top b {
+        letter-spacing: 0.12em;
+        font-size: 0.82em;
+        color: #8df1d1;
+      }
+      .top span {
+        font-size: 0.9em;
+        color: #c2d8e7;
+      }
+      h1 {
+        font-size: clamp(2rem, 7vw, 3.4rem);
+        letter-spacing: -0.055em;
+        line-height: 1;
+        margin: 24px 0 10px;
+      }
+      h1 span {
+        color: #65edbd;
+      }
+      header p {
+        color: #dfecf5;
+        margin: 0;
+      }
+      .figures {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .figures a {
+        padding: 11px 16px;
+        border-radius: 10px;
+        border: 1px solid #7892a6;
+        color: white;
+        text-decoration: none;
+      }
+      .figures a:first-child {
+        background: #65edbd;
+        border-color: #65edbd;
+        color: #092137;
+      }
+      .figures a:hover {
+        text-decoration: underline;
+      }
+      .paper {
+        display: none;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin: 16px 0 22px;
+      }
+      article,
+      aside {
+        background: white;
+        border: 1px solid #d6e1eb;
+        border-radius: 15px;
+        padding: 20px;
+      }
+      article {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font-size: 1.22rem;
+        line-height: 1.25;
+        letter-spacing: -0.03em;
+      }
+      h2 span {
+        display: inline-block;
+        border-radius: 8px;
+        color: #123451;
+        background: #c3f8e8;
+        padding: 5px 8px;
+        margin-right: 6px;
+        font-size: 0.82em;
+      }
+      p {
+        margin: 4px 0 12px;
+      }
+      a {
+        color: #005e52;
+        font-weight: 650;
+        text-underline-offset: 0.18em;
+      }
+      a:hover {
+        color: #062954;
+      }
+      a:focus-visible {
+        outline: 3px solid #de8100;
+        outline-offset: 3px;
+      }
+      .btn {
+        background: #0e3445;
+        color: white;
+        text-decoration: none;
+        display: block;
+        padding: 11px 14px;
+        border-radius: 9px;
+        margin-top: auto;
+      }
+      .btn:hover {
+        color: white;
+        background: #006453;
+      }
+      article div {
+        margin: 0 0 14px;
+        font-size: 0.92rem;
+      }
+      article p,
+      footer {
+        color: #435769;
+      }
+      aside h2 {
+        margin-bottom: 14px;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 175px 1fr;
+        margin: 0;
+        gap: 9px;
+      }
+      dt {
+        font-weight: 650;
+      }
+      dd {
+        margin: 0;
+      }
+      code {
+        font-size: 0.92em;
+      }
+      article code {
+        white-space: nowrap;
+      }
+      footer {
+        font-size: 0.88rem;
+        padding: 16px 2px 0;
+      }
+      @media screen and (max-width: 840px) {
+        main {
+          padding: 12px;
+        }
+        header,
+        article,
+        aside {
+          padding: 16px;
+        }
+        section,
+        dl {
+          grid-template-columns: 1fr;
+        }
+        section {
+          gap: 10px;
+        }
+        dl {
+          gap: 4px;
+        }
+        dd {
+          margin-bottom: 8px;
+        }
+      }
+      @media screen and (max-width: 575px) {
+        .figures {
+          gap: 8px;
+        }
+        .figures a {
+          width: 100%;
+          text-align: center;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 13mm;
+      }
+      @media print {
+        main {
+          padding: 0;
+        }
+        body {
+          background: white;
+          font-size: 10.5pt;
+          line-height: 1.4;
+        }
+        header {
+          background: white;
+          color: #0d2032;
+          padding: 0 0 12px;
+          border-bottom: 2px solid #106b60;
+          border-radius: 0;
+        }
+        header p,
+        .top span {
+          color: #263a4c;
+        }
+        .top b,
+        h1 span,
+        h2 span {
+          color: #00604d;
+        }
+        .figures {
+          margin-top: 12px;
+          gap: 18px;
+        }
+        .figures a,
+        .figures a:first-child,
+        .btn {
+          border: none;
+          background: white;
+          color: #005e52;
+          padding: 0;
+          text-decoration: underline;
+        }
+        article {
+          display: block;
+          padding: 10px 12px;
+        }
+        article div {
+          margin-bottom: 5px;
+        }
+        aside {
+          padding: 14px;
+        }
+        section {
+          gap: 9px;
+          margin: 14px 0;
+        }
+        dl {
+          grid-template-columns: 142px 1fr;
+        }
+        h1 {
+          font-size: 30pt;
+          margin: 12px 0 8px;
+        }
+        h2 {
+          font-size: 12pt;
+        }
+        h2 span {
+          padding: 0;
+          background: white;
+        }
+        footer,
+        article div,
+        .top span {
+          font-size: 9.5pt;
+        }
+        .paper {
+          display: grid;
+          margin-top: 16px;
+          font-size: 9.5pt;
+          gap: 4px;
+        }
+        aside {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="top">
+          <b>FICHE DE REMISE</b><span>V1 · Publication nº 13 · 2df8e53</span>
+        </div>
+        <h1>SerpentLab <span>AI</span></h1>
+        <p>
+          Un agent DQN apprend à jouer sur CPU. Le navigateur prend les
+          décisions et FastAPI permet de les vérifier en pause.
+        </p>
+        <nav class="figures" aria-label="Schéma et capture GitHub">
+          <a href="01-architecture.png">Voir l’architecture</a>
+          <a href="02-actions-13.png">Voir les six jobs</a>
+        </nav>
+      </header>
+      <section aria-label="Trois pièces de la remise">
+        <article>
+          <h2><span>01</span> Pipeline</h2>
+          <p>
+            Les cinq contrôles incluent la construction du paquet Web et de
+            l’image Docker. Le 6ᵉ job, manuel et protégé, vérifie l’API sur
+            Render avant de publier le paquet sur le Space.
+          </p>
+          <a class="btn" href="@@RUN@@">GitHub Actions nº 13</a>
+        </article>
+        <article>
+          <h2><span>02</span> Code et API</h2>
+          <p>
+            Le client transmet l’identifiant du modèle et les 57 valeurs.
+            <code>POST /predict</code> renvoie une action, trois valeurs Q et
+            l’empreinte du modèle.
+          </p>
+          <div>
+            <a href="@@REPO@@/blob/@@GIT@@/src/serpentlab/training/dqn.py"
+              >DQN</a
+            >
+            ·
+            <a href="@@REPO@@/blob/@@GIT@@/src/serpentlab/api/app.py#L162"
+              >FastAPI</a
+            >
+            · <a href="@@API@@/docs">Swagger</a>
+          </div>
+          <a class="btn" href="@@REPO@@">Ouvrir le dépôt</a>
+        </article>
+        <article>
+          <h2><span>03</span> Démonstration</h2>
+          <p>
+            En niveau moyen, après 173 pas joués, G11000 choisit « Tout droit
+            vers l’ouest » pour le pas 174. Vérifier avec l’API en pause.
+          </p>
+          <div>
+            <a href="@@ORIGIN@@/">Jeu direct</a> ·
+            <a href="annexes/demo.md">Plan en 3 min</a>
+          </div>
+          <a class="btn" href="https://huggingface.co/spaces/@@SPACE@@"
+            >Ouvrir le Space</a
+          >
+        </article>
+      </section>
+      <aside>
+        <h2>Preuves à consulter hors ligne</h2>
+        <dl>
+          <dt>Supervision</dt>
+          <dd>
+            <a href="annexes/supervision.html">Rapport archivé M07</a> ·
+            <a href="annexes/supervision.json">JSON</a> ·
+            <a href="annexes/supervision.png">Aperçu</a> ·
+            <a href="annexes/latences-m06.json">Chronométrages M06</a>
+          </dd>
+          <dt>Deux observations</dt>
+          <dd>
+            <a href="annexes/parite.csv">20 comparaisons publiques</a> sur dix
+            modèles, aucune divergence.
+            <a href="annexes/parite-ci.json">6 396 décisions en CI</a> examinées
+            séparément.
+          </dd>
+          <dt>Exemple JSON</dt>
+          <dd>
+            <a href="annexes/swagger.png">Swagger</a> ·
+            <code>POST @@API@@/predict</code><br />Scène distincte en facile,
+            pas 748 · <a href="annexes/requete.json">Requête</a> ·
+            <a href="annexes/reponse.json">Réponse réelle</a>
+          </dd>
+          <dt>Parcours</dt>
+          <dd>
+            <a href="annexes/space.png">Space</a> ·
+            <a href="annexes/detour.png">Contournement</a> ·
+            <a href="annexes/accord.png">Accord</a> ·
+            <a href="annexes/panne-locale.png">Blocage local</a> ·
+            <a href="annexes/reprise.png">Reprise</a> ·
+            <a href="annexes/accord-integre-m06.png">Accord M06</a>
+          </dd>
+          <dt>Pilote CPU</dt>
+          <dd>
+            100 épisodes · <a href="annexes/dvc.txt">DVC et empreintes</a> ·
+            <a href="annexes/mlflow.json">Extrait MLflow</a>. La campagne V1
+            compte 12 002 épisodes.
+          </dd>
+          <dt>Secours et sources</dt>
+          <dd>
+            <a href="annexes/secours.png">Site et Docker locaux</a> ·
+            <a href="annexes/secours.json">Relevé</a> ·
+            <a href="annexes/architecture.svg">SVG modifiable</a> ·
+            <a href="SHA256SUMS">Empreintes</a>
+          </dd>
+        </dl>
+      </aside>
+      <dl class="paper">
+        <dt>Dépôt</dt>
+        <dd>@@REPO@@</dd>
+        <dt>Space</dt>
+        <dd>https://huggingface.co/spaces/@@SPACE@@</dd>
+        <dt>Swagger</dt>
+        <dd>@@API@@/docs</dd>
+      </dl>
+      <footer>
+        Ces preuves concernent la publication nº 13. La documentation de main
+        peut évoluer indépendamment du jeu et de l’API. L’API gratuite peut se
+        mettre en veille.
+      </footer>
+    </main>
+  </body>
+</html>
