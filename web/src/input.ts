@@ -60,7 +60,8 @@ export function inputs(lab: Lab, board: HTMLCanvasElement) {
     if (button) direction(Number(button.dataset.dir));
   });
   const pause = () => {
-    if (lab.playing || lab.busy) lab.pause();
+    // A Static Space iframe can change orientation while the paused scene loads.
+    if (lab.playing) lab.pause();
   };
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) pause();

@@ -24,7 +24,11 @@ try {
     timeout: 60000,
   });
   const frame = embedded.frameLocator('iframe[src^="' + origin + '"]').first();
-  await frame.locator(".chosen").waitFor({ timeout: 90000 });
+  await frame
+    .locator("#steps")
+    .filter({ hasText: /^173$/ })
+    .waitFor({ timeout: 90000 });
+  await frame.locator(".chosen").waitFor();
   assert.equal(await frame.locator("#steps").textContent(), "173");
   assert.equal(
     await frame.locator(".next h2").textContent(),
@@ -51,6 +55,7 @@ try {
     waitUntil: "domcontentloaded",
   });
   assert.equal(response.status(), 200);
+  await page.locator("#steps").filter({ hasText: /^173$/ }).waitFor();
   await page.locator(".chosen").waitFor();
   const release = await page.evaluate(
     async () => await (await fetch("./release.json")).json(),
