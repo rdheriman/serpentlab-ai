@@ -1,0 +1,182 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: uv run --locked --group training python -m serpentlab.training.campaign
+      prepare
+    deps:
+    - path: pyproject.toml
+      hash: md5
+      md5: 1a1ef8a68acb2adc8e55b21228229bef
+      size: 1446
+    - path: src/serpentlab
+      hash: md5
+      md5: 273601f22f545ec2a60b712dd38af0bd.dir
+      size: 147827
+      nfiles: 43
+    - path: uv.lock
+      hash: md5
+      md5: 1b1e748f9d98633c5d2eaf2ab1d61103
+      size: 149741
+    params:
+      params.yaml:
+        dqn:
+          seed: 42
+          hidden_sizes:
+          - 128
+          - 128
+          batch_size: 64
+          buffer_size: 50000
+          learning_starts: 1024
+          learning_rate: 0.0005
+          gamma: 0.99
+          target_update_interval: 1024
+          initial_epsilon: 1.0
+          final_epsilon: 0.05
+          exploration_steps: 300000
+        pilot:
+          max_episodes: 100
+          pause_after: 50
+          validation_count: 2
+        plan:
+          phases:
+          - - 1000
+            - 0
+            - 0
+          - - 1400
+            - 600
+            - 0
+          - - 900
+            - 1500
+            - 600
+          - - 600
+            - 1200
+            - 1200
+          - - 600
+            - 900
+            - 1500
+          first_seed: 100000
+          max_episodes: 12000
+          max_transitions: 5000000
+        profile:
+          device: cpu
+          threads: 1
+          vector: DummyVecEnv
+          envs: 32
+          train_freq: 1
+          gradient_steps: 8
+          optimizer: Adam
+          width: 15
+          height: 15
+          episode_limit: 1500
+        tracking:
+          metrics_every: 100
+          checkpoint_every: 500
+          validation_every: 1000
+          generations:
+          - 0
+          - 100
+          - 500
+          - 1000
+          - 2500
+          - 5000
+          - 8000
+          - 12000
+          validation_seed: 20000
+          validation_count: 30
+    outs:
+    - path: outputs/pilot/plan.json
+      hash: md5
+      md5: 7366f3ff3ecc29c02631aea6b60bcc6d
+      size: 133613
+  train:
+    cmd: uv run --locked --group training python -m serpentlab.training.campaign
+      reproduce
+    deps:
+    - path: outputs/pilot/plan.json
+      hash: md5
+      md5: 7366f3ff3ecc29c02631aea6b60bcc6d
+      size: 133613
+    - path: pyproject.toml
+      hash: md5
+      md5: 1a1ef8a68acb2adc8e55b21228229bef
+      size: 1446
+    - path: src/serpentlab
+      hash: md5
+      md5: 273601f22f545ec2a60b712dd38af0bd.dir
+      size: 147827
+      nfiles: 43
+    - path: uv.lock
+      hash: md5
+      md5: 1b1e748f9d98633c5d2eaf2ab1d61103
+      size: 149741
+    params:
+      params.yaml:
+        dqn:
+          seed: 42
+          hidden_sizes:
+          - 128
+          - 128
+          batch_size: 64
+          buffer_size: 50000
+          learning_starts: 1024
+          learning_rate: 0.0005
+          gamma: 0.99
+          target_update_interval: 1024
+          initial_epsilon: 1.0
+          final_epsilon: 0.05
+          exploration_steps: 300000
+        pilot:
+          max_episodes: 100
+          pause_after: 50
+          validation_count: 2
+        plan:
+          phases:
+          - - 1000
+            - 0
+            - 0
+          - - 1400
+            - 600
+            - 0
+          - - 900
+            - 1500
+            - 600
+          - - 600
+            - 1200
+            - 1200
+          - - 600
+            - 900
+            - 1500
+          first_seed: 100000
+          max_episodes: 12000
+          max_transitions: 5000000
+        profile:
+          device: cpu
+          threads: 1
+          vector: DummyVecEnv
+          envs: 32
+          train_freq: 1
+          gradient_steps: 8
+          optimizer: Adam
+          width: 15
+          height: 15
+          episode_limit: 1500
+        tracking:
+          metrics_every: 100
+          checkpoint_every: 500
+          validation_every: 1000
+          generations:
+          - 0
+          - 100
+          - 500
+          - 1000
+          - 2500
+          - 5000
+          - 8000
+          - 12000
+          validation_seed: 20000
+          validation_count: 30
+    outs:
+    - path: outputs/pilot/result.json
+      hash: md5
+      md5: c1b6f48f2fb362d7278bea8dea03373d
+      size: 5972

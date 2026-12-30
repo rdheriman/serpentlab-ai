@@ -1,5 +1,6 @@
 # Python
 .venv/
+.venv-cuda/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -36,6 +37,19 @@ secrets/
 /data/local/
 /artifacts/local/
 /artifacts/checkpoints/
+/artifacts/*
+!/artifacts/m03/
+/artifacts/m03/*
+!/artifacts/m03/v1/
+!/artifacts/m03/v1.sha256
+*.pt
+*.pth
+*.pkl
+*.ckpt
+*.sqlite*
+*.db*
+*.tar
+*.tar.gz
 /results/
 /runs/
 /outputs/

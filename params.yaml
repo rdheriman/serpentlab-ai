@@ -1,0 +1,45 @@
+profile:
+  device: cpu
+  threads: 1
+  vector: DummyVecEnv
+  envs: 32
+  train_freq: 1
+  gradient_steps: 8
+  optimizer: Adam
+  width: 15
+  height: 15
+  episode_limit: 1500
+dqn:
+  seed: 42
+  hidden_sizes: [128, 128]
+  batch_size: 64
+  buffer_size: 50000
+  learning_starts: 1024
+  learning_rate: 0.0005
+  gamma: 0.99
+  target_update_interval: 1024
+  initial_epsilon: 1.0
+  final_epsilon: 0.05
+  exploration_steps: 300000
+plan:
+  # Each row contains the easy, medium and hard episode counts of one phase.
+  phases:
+    - [1000, 0, 0]
+    - [1400, 600, 0]
+    - [900, 1500, 600]
+    - [600, 1200, 1200]
+    - [600, 900, 1500]
+  first_seed: 100000
+  max_episodes: 12000
+  max_transitions: 5000000
+tracking:
+  metrics_every: 100
+  checkpoint_every: 500
+  validation_every: 1000
+  generations: [0, 100, 500, 1000, 2500, 5000, 8000, 12000]
+  validation_seed: 20000
+  validation_count: 30
+pilot:
+  max_episodes: 100
+  pause_after: 50
+  validation_count: 2

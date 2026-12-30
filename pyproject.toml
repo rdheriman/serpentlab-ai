@@ -14,10 +14,46 @@ path = "src/serpentlab/__init__.py"
 
 [dependency-groups]
 dev = [
+    "httpx2>=2.18,<3",
     "pyright>=1.1.400,<2",
     "pytest>=9,<10",
     "ruff>=0.11,<1",
 ]
+training = [
+    "alembic>=1.14,<2",
+    "gymnasium==1.2.3",
+    "mlflow-skinny>=3.5,<4",
+    "numpy>=2,<3",
+    "pydantic>=2.10,<3",
+    "pyyaml>=6,<7",
+    "sqlalchemy>=2,<3",
+    "stable-baselines3==2.7.1",
+    "torch==2.8.0",
+    "types-pyyaml>=6",
+]
+inference = [
+    "numpy>=2,<3",
+    "onnxruntime>=1.20,<2",
+]
+api = [
+    {include-group = "inference"},
+    "fastapi>=0.170,<1",
+    "pydantic>=2.14,<3",
+    "uvicorn>=0.40,<1",
+]
+export = [
+    {include-group = "training"},
+    {include-group = "inference"},
+    "onnx>=1.17,<2",
+]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.ruff]
 target-version = "py312"

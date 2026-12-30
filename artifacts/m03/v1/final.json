@@ -1,0 +1,349 @@
+{
+  "agents": {
+    "best-11000": {
+      "balanced_mean": 31.110000000000003,
+      "levels": {
+        "0x1": {
+          "count": 100,
+          "cycle_rate": 0.0,
+          "max": 55,
+          "mean": 33.7,
+          "mean_moves": 426.51,
+          "mean_steps": 427.51,
+          "median": 33.0,
+          "periods": {},
+          "reasons": {
+            "out_of_bounds": 8,
+            "self_collision": 92
+          },
+          "zero_rate": 0.0
+        },
+        "4x3": {
+          "count": 100,
+          "cycle_rate": 0.0,
+          "max": 48,
+          "mean": 29.19,
+          "mean_moves": 375.5,
+          "mean_steps": 376.5,
+          "median": 28.0,
+          "periods": {},
+          "reasons": {
+            "obstacle": 12,
+            "out_of_bounds": 5,
+            "self_collision": 83
+          },
+          "zero_rate": 0.0
+        },
+        "8x1": {
+          "count": 100,
+          "cycle_rate": 0.0,
+          "max": 51,
+          "mean": 30.44,
+          "mean_moves": 394.32,
+          "mean_steps": 395.32,
+          "median": 30.0,
+          "periods": {},
+          "reasons": {
+            "obstacle": 11,
+            "out_of_bounds": 6,
+            "self_collision": 83
+          },
+          "zero_rate": 0.0
+        }
+      },
+      "overall": {
+        "count": 300,
+        "cycle_rate": 0.0,
+        "max": 55,
+        "mean": 31.11,
+        "mean_moves": 398.77666666666664,
+        "mean_steps": 399.77666666666664,
+        "median": 31.0,
+        "periods": {},
+        "reasons": {
+          "obstacle": 23,
+          "out_of_bounds": 19,
+          "self_collision": 258
+        },
+        "zero_rate": 0.0
+      }
+    },
+    "g12000": {
+      "balanced_mean": 29.326666666666668,
+      "levels": {
+        "0x1": {
+          "count": 100,
+          "cycle_rate": 0.0,
+          "max": 49,
+          "mean": 30.73,
+          "mean_moves": 386.3,
+          "mean_steps": 387.29,
+          "median": 30.0,
+          "periods": {},
+          "reasons": {
+            "inactivity": 1,
+            "out_of_bounds": 4,
+            "self_collision": 95
+          },
+          "zero_rate": 0.0
+        },
+        "4x3": {
+          "count": 100,
+          "cycle_rate": 0.0,
+          "max": 45,
+          "mean": 28.05,
+          "mean_moves": 367.74,
+          "mean_steps": 368.74,
+          "median": 28.0,
+          "periods": {},
+          "reasons": {
+            "obstacle": 14,
+            "out_of_bounds": 1,
+            "self_collision": 85
+          },
+          "zero_rate": 0.0
+        },
+        "8x1": {
+          "count": 100,
+          "cycle_rate": 0.0,
+          "max": 49,
+          "mean": 29.2,
+          "mean_moves": 377.48,
+          "mean_steps": 378.48,
+          "median": 29.0,
+          "periods": {},
+          "reasons": {
+            "obstacle": 6,
+            "out_of_bounds": 4,
+            "self_collision": 90
+          },
+          "zero_rate": 0.0
+        }
+      },
+      "overall": {
+        "count": 300,
+        "cycle_rate": 0.0,
+        "max": 49,
+        "mean": 29.326666666666668,
+        "mean_moves": 377.17333333333335,
+        "mean_steps": 378.17,
+        "median": 29.0,
+        "periods": {},
+        "reasons": {
+          "inactivity": 1,
+          "obstacle": 20,
+          "out_of_bounds": 9,
+          "self_collision": 270
+        },
+        "zero_rate": 0.0
+      }
+    },
+    "historical-24000": {
+      "balanced_mean": 9.276666666666667,
+      "levels": {
+        "0x1": {
+          "count": 100,
+          "cycle_rate": 0.13,
+          "max": 38,
+          "mean": 15.07,
+          "mean_moves": 476.06,
+          "mean_steps": 476.75,
+          "median": 15.0,
+          "periods": {
+            "14": 1,
+            "18": 1,
+            "22": 1,
+            "4": 9,
+            "8": 1
+          },
+          "reasons": {
+            "inactivity": 31,
+            "out_of_bounds": 10,
+            "self_collision": 59
+          },
+          "zero_rate": 0.1
+        },
+        "4x3": {
+          "count": 100,
+          "cycle_rate": 0.37,
+          "max": 27,
+          "mean": 5.03,
+          "mean_moves": 261.33,
+          "mean_steps": 261.65,
+          "median": 1.5,
+          "periods": {
+            "10": 1,
+            "12": 3,
+            "14": 1,
+            "18": 1,
+            "4": 23,
+            "6": 5,
+            "8": 3
+          },
+          "reasons": {
+            "inactivity": 68,
+            "obstacle": 3,
+            "out_of_bounds": 2,
+            "self_collision": 27
+          },
+          "zero_rate": 0.36
+        },
+        "8x1": {
+          "count": 100,
+          "cycle_rate": 0.26,
+          "max": 34,
+          "mean": 7.73,
+          "mean_moves": 306.78,
+          "mean_steps": 307.23,
+          "median": 5.0,
+          "periods": {
+            "10": 1,
+            "12": 2,
+            "14": 2,
+            "4": 16,
+            "6": 3,
+            "8": 2
+          },
+          "reasons": {
+            "inactivity": 55,
+            "obstacle": 6,
+            "out_of_bounds": 6,
+            "self_collision": 33
+          },
+          "zero_rate": 0.31
+        }
+      },
+      "overall": {
+        "count": 300,
+        "cycle_rate": 0.25333333333333335,
+        "max": 38,
+        "mean": 9.276666666666667,
+        "mean_moves": 348.0566666666667,
+        "mean_steps": 348.54333333333335,
+        "median": 7.0,
+        "periods": {
+          "10": 2,
+          "12": 5,
+          "14": 4,
+          "18": 2,
+          "22": 1,
+          "4": 48,
+          "6": 8,
+          "8": 6
+        },
+        "reasons": {
+          "inactivity": 154,
+          "obstacle": 9,
+          "out_of_bounds": 18,
+          "self_collision": 119
+        },
+        "zero_rate": 0.25666666666666665
+      }
+    },
+    "uniform": {
+      "balanced_mean": 0.08333333333333334,
+      "levels": {
+        "0x1": {
+          "count": 100,
+          "cycle_rate": 0.0,
+          "max": 1,
+          "mean": 0.14,
+          "mean_moves": 38,
+          "mean_steps": 39,
+          "median": 0.0,
+          "periods": {},
+          "reasons": {
+            "out_of_bounds": 100
+          },
+          "zero_rate": 0.86
+        },
+        "4x3": {
+          "count": 100,
+          "cycle_rate": 0.0,
+          "max": 1,
+          "mean": 0.06,
+          "mean_moves": 21,
+          "mean_steps": 22,
+          "median": 0.0,
+          "periods": {},
+          "reasons": {
+            "obstacle": 64,
+            "out_of_bounds": 36
+          },
+          "zero_rate": 0.94
+        },
+        "8x1": {
+          "count": 100,
+          "cycle_rate": 0.0,
+          "max": 1,
+          "mean": 0.05,
+          "mean_moves": 18.93,
+          "mean_steps": 19.93,
+          "median": 0.0,
+          "periods": {},
+          "reasons": {
+            "obstacle": 69,
+            "out_of_bounds": 31
+          },
+          "zero_rate": 0.95
+        }
+      },
+      "overall": {
+        "count": 300,
+        "cycle_rate": 0.0,
+        "max": 1,
+        "mean": 0.08333333333333333,
+        "mean_moves": 25.976666666666667,
+        "mean_steps": 26.976666666666667,
+        "median": 0.0,
+        "periods": {},
+        "reasons": {
+          "obstacle": 133,
+          "out_of_bounds": 167
+        },
+        "zero_rate": 0.9166666666666666
+      }
+    }
+  },
+  "bootstrap": {
+    "method": "percentile, paired seeds shared across levels, PCG64",
+    "replicates": 10000,
+    "seed": 4203
+  },
+  "paired_best_minus_last": {
+    "0x1": {
+      "ci95": [
+        0.82,
+        5.1
+      ],
+      "mean_difference": 2.97
+    },
+    "4x3": {
+      "ci95": [
+        -1.11,
+        3.35
+      ],
+      "mean_difference": 1.14
+    },
+    "8x1": {
+      "ci95": [
+        -1.29,
+        3.73
+      ],
+      "mean_difference": 1.24
+    },
+    "balanced": {
+      "ci95": [
+        0.5333333333333332,
+        3.063416666666666
+      ],
+      "mean_difference": 1.7833333333333334
+    }
+  },
+  "protocol_sha256": "9f96580d919d0599473fa0661121d3a962c3a2155becd815ba43444a42be57cb",
+  "schema_version": 1,
+  "seeds": [
+    30000,
+    30099
+  ]
+}

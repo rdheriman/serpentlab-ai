@@ -1,0 +1,20 @@
+stages:
+  prepare:
+    cmd: uv run --locked --group training python -m serpentlab.training.campaign prepare
+    deps:
+      - src/serpentlab
+      - pyproject.toml
+      - uv.lock
+    params: [profile, dqn, plan, tracking, pilot]
+    outs:
+      - outputs/pilot/plan.json
+  train:
+    cmd: uv run --locked --group training python -m serpentlab.training.campaign reproduce
+    deps:
+      - src/serpentlab
+      - pyproject.toml
+      - uv.lock
+      - outputs/pilot/plan.json
+    params: [profile, dqn, plan, tracking, pilot]
+    outs:
+      - outputs/pilot/result.json
