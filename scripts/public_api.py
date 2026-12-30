@@ -5,7 +5,9 @@ import math
 import os
 import statistics
 import time
+from http.client import HTTPMessage
 from pathlib import Path
+from typing import Any
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -19,7 +21,14 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def fetch(url, *, data=None, method=None, headers=None, timeout=20):
+def fetch(
+    url: str,
+    *,
+    data: bytes | None = None,
+    method: str | None = None,
+    headers: dict[str, str] | None = None,
+    timeout: float = 20,
+) -> tuple[int, HTTPMessage, bytes]:
     request = Request(url, data=data, headers=headers or {}, method=method)
     try:
         response = build_opener(NoRedirect()).open(request, timeout=timeout)
@@ -29,11 +38,11 @@ def fetch(url, *, data=None, method=None, headers=None, timeout=20):
         return response.status, response.headers, response.read(4_000_000)
 
 
-def read(name):
+def read(name: str) -> Any:
     return json.loads((DATA / (name + ".json")).read_bytes())
 
 
-def verify_prediction(answer):
+def verify_prediction(answer: dict[str, Any]) -> None:
     sample, cat = read("prediction"), read("catalogue")
     key = "best-11000"
     require(
@@ -52,10 +61,17 @@ def verify_prediction(answer):
 
 
 class Service:
-    def __init__(self, base, origin, commit):
+    def __init__(self, base: str, origin: str, commit: str) -> None:
         self.base, self.origin, self.commit = base, origin, commit
 
-    def call(self, path, body=None, status=200, origin=None, preflight=False):
+    def call(
+        self,
+        path: str,
+        body: dict[str, Any] | None = None,
+        status: int = 200,
+        origin: str | None = None,
+        preflight: bool = False,
+    ) -> Any:
         headers = {"Origin": origin or self.origin, "Content-Type": "application/json"}
         if preflight:
             headers.update(

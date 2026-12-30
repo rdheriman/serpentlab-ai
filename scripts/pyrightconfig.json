@@ -1,0 +1,7 @@
+{
+  "include": ["monitor_*.py", "supervision.py", "remise.py"],
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "strict",
+  "venvPath": "..",
+  "venv": ".venv"
+}

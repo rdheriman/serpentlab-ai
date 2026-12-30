@@ -6,6 +6,7 @@ import os
 import re
 import sys
 import tarfile
+from functools import cache
 from pathlib import Path
 
 REPO = "rdheriman/serpentlab-ai"
@@ -21,18 +22,23 @@ FILES = {
     "inference.js",
     "serpentlab.svg",
 }
-V1 = {
-    "m03/" + line.split("  ")[1]
-    for line in Path("artifacts/m03/v1.sha256").read_text().splitlines()
-}
 
 
-def require(condition, message):
+@cache
+def v1_files() -> frozenset[str]:
+    """Read only during packaging so supervision can report a missing manifest."""
+    return frozenset(
+        "m03/" + line.split("  ")[1]
+        for line in Path("artifacts/m03/v1.sha256").read_text().splitlines()
+    )
+
+
+def require(condition: object, message: str) -> None:
     if not condition:
         raise ValueError(message)
 
 
-def digest(path):
+def digest(path: Path) -> str:
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
@@ -101,7 +107,7 @@ def inventory(site):
 
 
 def allowed(name):
-    return name in FILES | V1 or bool(
+    return name in FILES | v1_files() or bool(
         re.fullmatch(r"assets/[\w-][\w.-]*\.(?:css|js|woff2|wasm)", name, re.ASCII)
     )
 
@@ -143,7 +149,8 @@ def extract(archive, destination, env):
             size += item.size
             require(0 < item.size and size <= 32 * 1024 * 1024, "Invalid site size")
         require(
-            FILES | V1 <= names and sum(n.endswith(".wasm") for n in names) == 1,
+            FILES | v1_files() <= names
+            and sum(n.endswith(".wasm") for n in names) == 1,
             "Incomplete site",
         )
         destination.mkdir()
