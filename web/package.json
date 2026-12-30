@@ -8,10 +8,24 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "vite build"
+    "build": "vite build",
+    "test": "node --test --test-isolation=none tests/*.test.mjs",
+    "parity": "npm run build && node scripts/proof.mjs",
+    "recette": "npm run parity && node scripts/play.mjs && node scripts/mobile.mjs && node scripts/screens.mjs && node scripts/api.mjs && node scripts/dev.mjs",
+    "package": "node scripts/package.mjs",
+    "site": "node scripts/proof.mjs && node scripts/play.mjs && node scripts/mobile.mjs && node scripts/screens.mjs",
+    "preview": "vite preview"
   },
   "devDependencies": {
+    "playwright": "^1.63.0",
+    "prettier": "^3.10.3",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "lucide": "^1.96.0",
+    "onnxruntime-web": "^1.31.1"
   }
 }
