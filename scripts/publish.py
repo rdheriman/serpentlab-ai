@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit
@@ -147,6 +148,20 @@ def save(record):
     print(json.dumps(record), flush=True)
 
 
+def verify_main(sha):
+    # Read the public Git ref directly, without an anonymous REST API quota.
+    ref = "refs/heads/main"
+    result = subprocess.run(
+        ["git", "ls-remote", "--exit-code", "https://github.com/" + REPO, ref],
+        env={"GIT_TERMINAL_PROMPT": "0", "PATH": os.environ["PATH"]},
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=True,
+    )
+    require(result.stdout.splitlines() == [f"{sha}\t{ref}"], "Outdated commit")
+
+
 def publish(env):
     from huggingface_hub import HfApi
 
@@ -163,11 +178,11 @@ def publish(env):
         "Package modified",
     )
     stage("main")
-    code, _, raw = fetch("https://api.github.com/repos/" + REPO + "/commits/main")
-    require(code == 200 and json.loads(raw)["sha"] == sha, "Outdated commit")
+    verify_main(sha)
     stage("Space and write access")
     api = HfApi(endpoint="https://huggingface.co", token=token)
     api.auth_check(env["HF_SPACE"], repo_type="space", write=True)
+    stage("Space revision and inventory")
     old = previous(api, env)
     record = {
         "sha": sha,
@@ -221,6 +236,6 @@ if __name__ == "__main__":
     logging.disable(logging.CRITICAL)
     try:
         publish(os.environ)
-    except Exception:
+    except Exception as exc:
         # The provider exception chain can include the complete deploy hook.
-        sys.exit("Release stopped at the last reported stage. Check provider status.")
+        sys.exit(f"Release stopped at the last reported stage ({type(exc).__name__}).")
