@@ -225,7 +225,7 @@ await browserTest(async (browser, url) => {
       hasTouch: mobile,
       deviceScaleFactor: 1,
     });
-    page.setDefaultTimeout(6000);
+    page.setDefaultTimeout(process.env.SERPENTLAB_PUBLIC ? 60000 : 6000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(url, { waitUntil: "networkidle" });

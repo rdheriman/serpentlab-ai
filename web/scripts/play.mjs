@@ -35,9 +35,20 @@ await browserTest(async (browser, url) => {
   console.log("Start", await read("steps"), await read("analysis"));
   await ready(173);
   if (process.env.SERPENTLAB_SITE) {
-    assert.ok(await page.isDisabled("#verify"));
-    assert.match(await read("result"), /API non configurée/);
-    assert.equal(await page.locator("#links a").count(), 0);
+    const config = await page.evaluate(() => globalThis.SERPENTLAB);
+    assert.equal(await page.isDisabled("#verify"), !config.api);
+    if (!config.api) assert.match(await read("result"), /API non configurée/);
+    const links = await page
+      .locator("#links a")
+      .evaluateAll((nodes) => nodes.map((a) => a.href));
+    assert.deepEqual(
+      links,
+      [
+        config.api && config.api + "/docs",
+        config.repository,
+        config.pipeline,
+      ].filter(Boolean),
+    );
   }
   await shot("observer");
   for (const [width, height] of [

@@ -71,6 +71,8 @@ def serve(image, port, *, broken=False):
         "-d",
         "--pull=never",
         "--read-only",
+        "-e",
+        "RENDER_GIT_COMMIT=" + os.environ.get("GITHUB_SHA", "a" * 40),
         "--cap-drop=ALL",
         "--security-opt=no-new-privileges",
         "--cpus=0.1",
@@ -135,6 +137,7 @@ def usage(cid):
 def validate(base, catalogue, body):
     health, _ = request(base, "/health")
     assert health["rules_version"] == catalogue["rules_version"]
+    assert health["revision"] == os.environ.get("GITHUB_SHA", "a" * 40)
     models, _ = request(base, "/models")
     assert models["aliases"] == catalogue["aliases"]
     assert models["models"].keys() == catalogue["models"].keys()
@@ -147,6 +150,9 @@ def validate(base, catalogue, body):
     assert "post" in request(base, "/openapi.json")[0]["paths"]["/predict"]
     request(base, "/predict", {**body, "observation": [1]}, expected=422)
     request(base, "/predict", {**body, "model_id": "absent"}, expected=404)
+    request(base, "/predict", {**body, "extra": "x" * 8192}, expected=413)
+    counters = request(base, "/metrics")[0]["predictions_by_status"]
+    assert all(counters[str(code)] > 0 for code in (200, 404, 413, 422))
     for origin in [*ORIGINS, "https://refused.invalid"]:
         request(base, "/health", origin=origin)
         request(

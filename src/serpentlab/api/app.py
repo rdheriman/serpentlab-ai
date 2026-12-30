@@ -2,6 +2,8 @@
 
 import json
 import os
+import re
+from collections import Counter
 from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
@@ -15,6 +17,8 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from serpentlab.inference.runtime import Policy, action
+
+from .limits import PredictionLimit
 
 PUBLIC = Path("artifacts/m03/v1")
 LOCAL_ORIGINS = ",".join(
@@ -76,6 +80,9 @@ class Result(BaseModel):
 
 def create_app(root: Path = PUBLIC) -> FastAPI:
     app = FastAPI(title="SerpentLab AI", version="1", redoc_url=None)
+    revision = os.getenv("RENDER_GIT_COMMIT", "")
+    counts: Counter[str] = Counter()
+    app.add_middleware(PredictionLimit, counts=counts)
     origins = os.environ.get("SERPENTLAB_ORIGINS", LOCAL_ORIGINS)
     app.add_middleware(
         CORSMiddleware,
@@ -128,7 +135,10 @@ def create_app(root: Path = PUBLIC) -> FastAPI:
 
     @app.get("/health")
     def health() -> dict[str, str]:
-        return {"status": "ok", "rules_version": catalogue().rules_version}
+        result = {"status": "ok", "rules_version": catalogue().rules_version}
+        if re.fullmatch("[a-f0-9]{40}", revision):
+            result["revision"] = revision
+        return result
 
     @app.get("/models")
     def models() -> Catalogue:
@@ -136,7 +146,10 @@ def create_app(root: Path = PUBLIC) -> FastAPI:
 
     @app.get("/metrics")
     def metrics() -> dict[str, object]:
-        return {key: dataset(key) for key in ("training", "validation", "final")}
+        return {
+            "predictions_by_status": dict(counts),
+            **{key: dataset(key) for key in ("training", "validation", "final")},
+        }
 
     examples: list[dict[str, object]] = []
     try:

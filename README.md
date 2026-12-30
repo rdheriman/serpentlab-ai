@@ -5,7 +5,7 @@ Les [décisions de conception](docs/decisions.md) décrivent la grille de jeu pr
 Le [guide d’entraînement](docs/training.md) détaille les essais courts du DQN sur CPU.
 La [fiche de démonstration](docs/interface.md) explique les quatre vues, les contrôles et la vérification de parité.
 La [fiche d’intégration](docs/integration.md) décrit les contrôles du paquet statique
-et de l’image FastAPI issus du même code. La CI ne déploie aucun service.
+et de l’image FastAPI issus du même code. La [publication](docs/deployment.md) exige un lancement manuel sur `main`.
 
 ## Installation
 
