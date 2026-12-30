@@ -10,9 +10,9 @@ stages:
       size: 1446
     - path: src/serpentlab
       hash: md5
-      md5: 273601f22f545ec2a60b712dd38af0bd.dir
-      size: 147827
-      nfiles: 43
+      md5: 9437b6d575640c1ede46ef31fb3e71a7.dir
+      size: 150092
+      nfiles: 44
     - path: uv.lock
       hash: md5
       md5: 1b1e748f9d98633c5d2eaf2ab1d61103
@@ -102,9 +102,9 @@ stages:
       size: 1446
     - path: src/serpentlab
       hash: md5
-      md5: 273601f22f545ec2a60b712dd38af0bd.dir
-      size: 147827
-      nfiles: 43
+      md5: 9437b6d575640c1ede46ef31fb3e71a7.dir
+      size: 150092
+      nfiles: 44
     - path: uv.lock
       hash: md5
       md5: 1b1e748f9d98633c5d2eaf2ab1d61103

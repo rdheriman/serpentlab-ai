@@ -10,6 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from serpentlab.api.app import PUBLIC, create_app
+from serpentlab.api.limits import MAX_BYTES
 
 
 @pytest.fixture(scope="module")
@@ -116,3 +117,34 @@ def test_cors(monkeypatch: pytest.MonkeyPatch) -> None:
         assert response.headers["Access-Control-Allow-Origin"] == origin
         headers["Origin"] = "https://example.invalid"
         assert api.options("/predict", headers=headers).status_code == 400
+
+
+def test_public_revision(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "a" * 40)
+    with TestClient(create_app()) as api:
+        assert api.get("/health").json()["revision"] == "a" * 40
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "invalid")
+    with TestClient(create_app()) as api:
+        assert "revision" not in api.get("/health").json()
+
+
+def test_prediction_limit_and_aggregates() -> None:
+    origin = "http://localhost:4173"
+    headers = {"Origin": origin, "Content-Type": "application/json"}
+    raw = json.dumps({"model_id": "best", "observation": [0] * 57}).encode()
+    full = raw.ljust(MAX_BYTES)
+    with TestClient(create_app()) as api:
+        assert api.post("/predict", headers=headers, content=full).status_code == 200
+        for content in (full + b" ", iter([full, b" "])):
+            response = api.post("/predict", headers=headers, content=content)
+            assert response.status_code == 413
+            assert response.headers["Access-Control-Allow-Origin"] == origin
+            assert response.json() == {"detail": "Corps trop volumineux"}
+        assert api.post("/predict", json={}).status_code == 422
+        assert api.get("/metrics").json()["predictions_by_status"] == {
+            "200": 1,
+            "413": 2,
+            "422": 1,
+        }
+    with TestClient(create_app()) as api:
+        assert api.get("/metrics").json()["predictions_by_status"] == {}
