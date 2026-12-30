@@ -1,6 +1,47 @@
 import { browserTest, capture } from "./server.mjs";
 import assert from "node:assert/strict";
+async function checkFrame(browser, url) {
+  // Reproduce the host resizing its frame while the initial scene is in flight.
+  const host = await browser.newPage({
+    viewport: { width: 1280, height: 900 },
+  });
+  const pending = host.waitForRequest(url + "m03/examples.json");
+  const resume = Promise.withResolvers();
+  await host.route(url + "m03/examples.json", async (route) => {
+    await resume.promise;
+    await route.continue();
+  });
+  await host.route(url + "frame", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: '<iframe style="width:390px;height:800px" src="/"></iframe>',
+    }),
+  );
+  await host.goto(url + "frame", { waitUntil: "domcontentloaded" });
+  await pending;
+  const frame = host.frameLocator("iframe");
+  await frame.locator("#steps").evaluate((el) => {
+    matchMedia("(orientation: portrait)").addEventListener(
+      "change",
+      () => (el.dataset.rotated = "yes"),
+      { once: true },
+    );
+  });
+  await host.locator("iframe").evaluate((el) => (el.style.width = "1200px"));
+  await frame.locator("#steps[data-rotated=yes]").waitFor();
+  resume.resolve();
+  await frame.locator(".chosen").waitFor();
+  assert.equal(await frame.locator("#steps").textContent(), "173");
+  assert.equal(await frame.locator("#status").textContent(), "En pause");
+  assert.equal(
+    await frame.locator(".next h2").textContent(),
+    "Tout droit vers l’ouest",
+  );
+  await host.close();
+  console.log("Rotation pendant le chargement de l’iframe · pas 174 OK");
+}
 await browserTest(async (browser, url) => {
+  await checkFrame(browser, url);
   const page = await browser.newPage({
     viewport: { width: 1440, height: 900 },
   });

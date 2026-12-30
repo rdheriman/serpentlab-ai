@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: serpentlab-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    repo: https://github.com/rdheriman/serpentlab-ai
+    branch: main
+    autoDeployTrigger: 'off'
+    dockerfilePath: ./docker/api.Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: SERPENTLAB_ORIGINS
+        value: https://rdherimanana-serpentlab-ai.static.hf.space
