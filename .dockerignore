@@ -1,0 +1,14 @@
+**
+!pyproject.toml
+!uv.lock
+!src/serpentlab/__init__.py
+!src/serpentlab/api/*.py
+!src/serpentlab/inference/__init__.py
+!src/serpentlab/inference/runtime.py
+!artifacts/m03/v1/catalogue.json
+!artifacts/m03/v1/prediction.json
+!artifacts/m03/v1/training.json
+!artifacts/m03/v1/validation.json
+!artifacts/m03/v1/final.json
+!artifacts/m03/v1/models/*.onnx
+artifacts/m03/v1/models/*.inspect.onnx
