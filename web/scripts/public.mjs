@@ -1,5 +1,6 @@
 // Anonymous acceptance only. Never import a local preview server for this run.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
@@ -43,12 +44,22 @@ try {
   });
   page.setDefaultTimeout(60000);
   const resources = new Set(),
+    binaries = new Map(),
     failures = [];
   page.on("response", (r) => {
-    if (r.url().startsWith(origin + "/")) {
-      if (r.ok()) resources.add(new URL(r.url()).pathname);
-      else failures.push(r.status());
+    // The Static host redirects large objects to a signed CDN URL.
+    // Keep only the public path and validate the final response bytes.
+    let request = r.request();
+    while (request.redirectedFrom()) request = request.redirectedFrom();
+    const url = new URL(request.url());
+    if (url.origin !== origin) return;
+    if ([301, 302, 303, 307, 308].includes(r.status())) return;
+    if (!r.ok() || new URL(r.url()).protocol !== "https:") {
+      failures.push(r.status());
+      return;
     }
+    resources.add(url.pathname);
+    if (/\.(wasm|onnx)$/.test(url.pathname)) binaries.set(url.pathname, r);
   });
   page.on("pageerror", (e) => failures.push(e.name));
   const response = await page.goto(origin + "/", {
@@ -76,6 +87,14 @@ try {
     );
   assert.ok([...resources].some((p) => p.endsWith(".wasm")));
   assert.ok(resources.has("/m03/models/best-11000.onnx"));
+  const verified = {};
+  for (const [path, response] of binaries) {
+    const hash = createHash("sha256")
+      .update(await response.body())
+      .digest("hex");
+    assert.equal(hash, release.files[path.slice(1)], path);
+    verified[path] = hash;
+  }
   assert.equal(await page.locator("#steps").textContent(), "173");
   await page.screenshot({ path: out + "/captures/direct.png" });
   await page.locator("nav [data-view=human]").tap();
@@ -94,6 +113,7 @@ try {
       {
         sha,
         resources: [...resources],
+        verified,
         browser: browser.version(),
         embedded: true,
       },
