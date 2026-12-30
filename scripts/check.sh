@@ -17,6 +17,7 @@ if [[ "$scope" != web ]]; then
   .venv/bin/pyright
   .venv/bin/python scripts/verify_release.py
   .venv/bin/pytest -q --junitxml=runs/m05/python.xml
+  .venv/bin/python -m unittest discover -s scripts -p 'test_*.py'
 fi
 
 if [[ "$scope" != python ]]; then
@@ -25,9 +26,15 @@ if [[ "$scope" != python ]]; then
   npm --prefix web test | tee runs/m05/node.log
   (cd web && node_modules/.bin/prettier --check src tests 'scripts/*.mjs' public/config.js index.html vite.config.mjs tsconfig.json package.json)
   npm --prefix web run build
+  if [[ ${PUBLISH:-false} == true ]]; then
+    .venv/bin/python scripts/release.py configure
+  fi
   npm --prefix web run package
+  if [[ ${PUBLISH:-false} == true ]]; then
+    .venv/bin/python scripts/release.py seal
+  fi
   .venv/bin/python scripts/verify_release.py runs/m05/site/m03
-  tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -C runs/m05/site -czf runs/m05/site.tar.gz .
+  tar --sort=name --mode=g-w --mtime=@0 --owner=0 --group=0 --numeric-owner -C runs/m05/site -czf runs/m05/site.tar.gz .
   sha256sum runs/m05/site.tar.gz
 fi
 

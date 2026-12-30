@@ -1,0 +1,107 @@
+// Anonymous acceptance only. Never import a local preview server for this run.
+import assert from "node:assert/strict";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { chromium } from "playwright";
+
+const {
+  SPACE_ORIGIN: origin,
+  HF_SPACE: id,
+  API_ORIGIN: api,
+  GITHUB_SHA: sha,
+} = process.env;
+assert.match(origin, /^https:\/\/[a-z0-9-]+\.static\.hf\.space$/);
+assert.match(id, /^[a-z0-9_-]+\/serpentlab-ai$/i);
+assert.match(sha, /^[a-f0-9]{40}$/);
+const out = "../runs/m06";
+await mkdir(out + "/captures", { recursive: true });
+const browser = await chromium.launch({ channel: "chromium", headless: true });
+try {
+  const embedded = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+  });
+  await embedded.goto("https://huggingface.co/spaces/" + id, {
+    waitUntil: "domcontentloaded",
+    timeout: 60000,
+  });
+  const frame = embedded.frameLocator('iframe[src^="' + origin + '"]').first();
+  await frame.locator(".chosen").waitFor({ timeout: 90000 });
+  assert.equal(await frame.locator("#steps").textContent(), "173");
+  assert.equal(
+    await frame.locator(".next h2").textContent(),
+    "Tout droit vers l’ouest",
+  );
+  await embedded.screenshot({ path: out + "/captures/integre.png" });
+  await embedded.close();
+
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 720 },
+    hasTouch: true,
+  });
+  page.setDefaultTimeout(60000);
+  const resources = new Set(),
+    failures = [];
+  page.on("response", (r) => {
+    if (r.url().startsWith(origin + "/")) {
+      if (r.ok()) resources.add(new URL(r.url()).pathname);
+      else failures.push(r.status());
+    }
+  });
+  page.on("pageerror", (e) => failures.push(e.name));
+  const response = await page.goto(origin + "/", {
+    waitUntil: "domcontentloaded",
+  });
+  assert.equal(response.status(), 200);
+  await page.locator(".chosen").waitFor();
+  const release = await page.evaluate(
+    async () => await (await fetch("./release.json")).json(),
+  );
+  assert.equal(release.commit, sha);
+  assert.equal(release.space, id);
+  assert.equal(release.origin, origin);
+  assert.equal(release.config.api, api);
+  assert.deepEqual(
+    await page.evaluate(() => globalThis.SERPENTLAB),
+    release.config,
+  );
+  assert.equal(await page.locator("#verify").isDisabled(), !api);
+  if (!api)
+    assert.match(
+      await page.locator("#result").innerText(),
+      /API non configurée/,
+    );
+  assert.ok([...resources].some((p) => p.endsWith(".wasm")));
+  assert.ok(resources.has("/m03/models/best-11000.onnx"));
+  assert.equal(await page.locator("#steps").textContent(), "173");
+  await page.screenshot({ path: out + "/captures/direct.png" });
+  await page.locator("nav [data-view=human]").tap();
+  await page.keyboard.press("ArrowUp");
+  await page.waitForFunction(
+    () => Number(document.querySelector("#steps").textContent) > 0,
+  );
+  await page.locator("[data-cmd=toggle]").click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("nav [data-view=compare]").tap();
+  await page.locator("#agent0").waitFor();
+  assert.deepEqual(failures, []);
+  await writeFile(
+    out + "/resources.json",
+    JSON.stringify(
+      {
+        sha,
+        resources: [...resources],
+        browser: browser.version(),
+        embedded: true,
+      },
+      null,
+      2,
+    ),
+  );
+} finally {
+  await browser.close();
+}
+if (api) {
+  process.env.SERPENTLAB_PUBLIC = origin;
+  await import("./api.mjs");
+  const result = JSON.parse(await readFile(out + "/api-browser.json", "utf8"));
+  console.log("Public API", result.comparisons.length, "maxQ", result.maxQ);
+}

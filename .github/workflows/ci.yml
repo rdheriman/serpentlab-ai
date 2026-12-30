@@ -6,15 +6,29 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the tested main revision
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: serpentlab-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && 'serpentlab-production' || format('serpentlab-ci-{0}', github.ref) }}
+  cancel-in-progress: ${{ !(github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main') }}
 
 env:
+  PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && 'true' || 'false' }}
+  HF_SPACE: ${{ vars.HF_SPACE }}
+  SPACE_ORIGIN: ${{ vars.SPACE_ORIGIN }}
+  SPACE_PARENT: ${{ vars.SPACE_PARENT }}
+  API_ORIGIN: ${{ vars.API_ORIGIN }}
+  RENDER_SERVICE_ID: ${{ vars.RENDER_SERVICE_ID }}
+  M06_MODE: ${{ vars.M06_MODE }}
+  M06_FREE_SHA: ${{ vars.M06_FREE_SHA }}
   OMP_NUM_THREADS: "1"
   MKL_NUM_THREADS: "1"
   OPENBLAS_NUM_THREADS: "1"
@@ -140,11 +154,7 @@ jobs:
         env:
           SITE_SHA: ${{ needs.web.outputs.site }}
         run: |
-          cd runs/m05
-          printf '%s  site.tar.gz\n' "$SITE_SHA" | sha256sum --strict -c -
-          mkdir site
-          tar -xzf site.tar.gz -C site
-          cd ../..
+          python scripts/release.py extract
           .venv/bin/python scripts/verify_release.py runs/m05/site/m03
       - id: test
         name: Test the transferred package, parity and development server
@@ -189,11 +199,7 @@ jobs:
         env:
           SITE_SHA: ${{ needs.web.outputs.site }}
         run: |
-          cd runs/m05
-          printf '%s  site.tar.gz\n' "$SITE_SHA" | sha256sum --strict -c -
-          mkdir site
-          tar -xzf site.tar.gz -C site
-          cd ../..
+          python scripts/release.py extract
           .venv/bin/python scripts/verify_release.py runs/m05/site/m03
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -223,5 +229,71 @@ jobs:
         with:
           name: bilan-${{ github.sha }}
           path: runs/m05/bilan.md
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish and verify the tested release
+    if: >-
+      success() && github.repository == 'rdheriman/serpentlab-ai' &&
+      github.event_name == 'workflow_dispatch' && inputs.publish == true &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1
+    needs: [python, web, image, browser, integration]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: web/.nvmrc
+          package-manager-cache: false
+      - name: Install reference runtime and Chromium
+        run: |
+          python -m pip install uv==0.11.13
+          uv sync --locked --no-default-groups --group inference
+          npm --prefix web ci --no-fund --no-audit
+          web/node_modules/.bin/playwright install --with-deps chromium
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-${{ github.sha }}
+          path: runs/m05
+      - name: Verify and extract the static package
+        env:
+          SITE_SHA: ${{ needs.web.outputs.site }}
+        run: |
+          python scripts/release.py extract
+          .venv/bin/python scripts/verify_release.py runs/m05/site/m03
+      - name: Install the official Hub client
+        run: python -m pip install huggingface-hub==2.8.0
+      - name: Verify destinations and deploy Render before the Static Space
+        env:
+          SITE_SHA: ${{ needs.web.outputs.site }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          HF_HUB_DISABLE_TELEMETRY: "1"
+          HF_HUB_DISABLE_PROGRESS_BARS: "1"
+          HF_HUB_DISABLE_XET: "1"
+        run: python scripts/publish.py
+      - name: Check anonymous public browser and API parity
+        working-directory: web
+        run: |
+          node scripts/public.mjs
+          SERPENTLAB_PUBLIC="$SPACE_ORIGIN" node scripts/screens.mjs
+      - name: Save public deployment identifiers
+        if: always() && hashFiles('runs/m06/deployment.json') != ''
+        run: |
+          echo '### SerpentLab AI' >> "$GITHUB_STEP_SUMMARY"
+          jq -r 'to_entries[] | "- \(.key) · \(.value)"' runs/m06/deployment.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && hashFiles('runs/m06/deployment.json') != ''
+        with:
+          name: publication-${{ github.sha }}
+          path: runs/m06/*.json
           if-no-files-found: error
           retention-days: 7

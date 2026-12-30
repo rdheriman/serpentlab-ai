@@ -8,7 +8,11 @@ import { setTimeout as delay } from "node:timers/promises";
 
 await browserTest(async (browser, url) => {
   const origin = new URL(url).origin;
-  const external = process.env.SERPENTLAB_TEST_API;
+  const live = !!process.env.SERPENTLAB_PUBLIC;
+  const external = live
+    ? process.env.API_ORIGIN
+    : process.env.SERPENTLAB_TEST_API;
+  if (live) assert.match(external, /^https:\/\/[a-z0-9-]+\.onrender\.com$/);
   if (process.env.SERPENTLAB_SITE)
     assert.ok(external, "Le paquet doit être testé avec Docker");
   const base = external || "http://127.0.0.1:8000";
@@ -42,7 +46,7 @@ await browserTest(async (browser, url) => {
     const page = await browser.newPage({
       viewport: { width: 1280, height: 900 },
     });
-    page.setDefaultTimeout(6500);
+    page.setDefaultTimeout(live ? 60000 : 6500);
     page.on("pageerror", (e) => errors.push(e.message));
     let requests = 0;
     const endpoint = base + "/predict";
@@ -57,10 +61,12 @@ await browserTest(async (browser, url) => {
         s,
       );
     };
-    await page.addInitScript((api) => {
-      globalThis.SERPENTLAB = { api };
-    }, base);
+    if (!live)
+      await page.addInitScript((api) => {
+        globalThis.SERPENTLAB = { api };
+      }, base);
     await page.goto(url, { waitUntil: "networkidle" });
+    await page.waitForSelector(".chosen");
     assert.equal(requests, 0);
     const release = (name) =>
       JSON.parse(readFileSync("../artifacts/m03/v1/" + name + ".json"));
@@ -72,6 +78,7 @@ await browserTest(async (browser, url) => {
     );
     const comparisons = [];
     const compare = async (id) => {
+      await page.waitForSelector("#verify:enabled");
       const received = page.waitForResponse(
         (r) => r.url() === endpoint && r.request().method() === "POST",
       );
@@ -169,6 +176,24 @@ await browserTest(async (browser, url) => {
       maxQ: Math.max(...comparisons.flatMap((row) => row.errors)),
     };
     console.log("API / Chromium", JSON.stringify(report));
+    if (live) {
+      writeFileSync(
+        "../runs/m06/api-browser.json",
+        JSON.stringify(report, null, 2),
+      );
+      await page.selectOption("#model", a.model_id);
+      await page.waitForSelector("#verify:enabled");
+      await page.route(endpoint, (route) => route.abort("connectionrefused"));
+      await verify("API indisponible");
+      await page.click("[data-cmd=toggle]");
+      await page.waitForFunction(
+        () => Number(document.querySelector("#steps").textContent) >= 180,
+      );
+      await page.click("[data-cmd=toggle]");
+      assert.equal(requests, 11);
+      assert.deepEqual(errors, []);
+      return;
+    }
     if (external)
       writeFileSync(
         "../runs/m05/api-browser.json",
