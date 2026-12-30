@@ -11,7 +11,7 @@ from unittest.mock import Mock, patch
 from urllib.parse import parse_qsl, urlsplit
 
 from public_api import Service, read, verify_prediction
-from publish import deploy_api, hook_url, previous
+from publish import deploy_api, hook_url, previous, verify_main
 from release import REPO, digest, extract, target
 
 ENV = dict(
@@ -33,6 +33,33 @@ ENV = dict(
 
 
 class PublicationTests(unittest.TestCase):
+    def test_exact_public_main_ref(self):
+        sha = ENV["GITHUB_SHA"]
+        current = f"{sha}\trefs/heads/main\n"
+        with patch("publish.subprocess.run") as run:
+            run.return_value.stdout = current
+            verify_main(sha)
+            command = run.call_args.args[0]
+            self.assertEqual(
+                command[-2:], ["https://github.com/" + REPO, ENV["GITHUB_REF"]]
+            )
+            self.assertEqual(
+                set(run.call_args.kwargs["env"]), {"PATH", "GIT_TERMINAL_PROMPT"}
+            )
+            self.assertTrue(run.call_args.kwargs["check"])
+            for wrong in [
+                "",
+                current * 2,
+                current.replace("heads", "tags"),
+                current.replace(sha, "c" * 40),
+            ]:
+                run.return_value.stdout = wrong
+                with self.assertRaises(ValueError):
+                    verify_main(sha)
+            run.side_effect = TimeoutError
+            with self.assertRaises(TimeoutError):
+                verify_main(sha)
+
     def test_guards(self):
         self.assertEqual(target(ENV)["api"], ENV["API_ORIGIN"])
         for key, bad in [
