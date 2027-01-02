@@ -25,6 +25,8 @@ try {
     timeout: 60000,
   });
   const frame = embedded.frameLocator('iframe[src^="' + origin + '"]').first();
+  await frame.locator("#sl[data-ready=true]").waitFor({ timeout: 90000 });
+  await frame.locator("#sl-legacy").click();
   await frame
     .locator("#steps")
     .filter({ hasText: /^173$/ })
@@ -66,6 +68,19 @@ try {
     waitUntil: "domcontentloaded",
   });
   assert.equal(response.status(), 200);
+  await page.waitForSelector("#sl[data-ready=true]");
+  await page.click("#sl-guide > summary");
+  await page.click("#ev-vector > summary");
+  const post = page.waitForResponse(
+    (r) => r.url() === api + "/v2/decide" && r.request().method() === "POST",
+  );
+  await page.click("#ev-verify");
+  assert.equal((await post).status(), 200);
+  await page.waitForFunction(() =>
+    document.querySelector("#ev-verdict").textContent.startsWith("Accord"),
+  );
+  await page.screenshot({ path: out + "/captures/accord-v2.png" });
+  await page.click("#sl-legacy");
   await page.locator("#steps").filter({ hasText: /^173$/ }).waitFor();
   await page.locator(".chosen").waitFor();
   const release = await page.evaluate(
@@ -105,7 +120,7 @@ try {
   await page.locator("[data-cmd=toggle]").click();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("nav [data-view=compare]").tap();
-  await page.locator("#agent0").waitFor();
+  await page.locator("summary.sl-row").first().waitFor();
   assert.deepEqual(failures, []);
   await writeFile(
     out + "/resources.json",

@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "short": {
+    "g0": 4,
+    "g2500": 5,
+    "g5000": 5,
+    "g11000": 6,
+    "g12000": 4,
+    "a6": 3,
+    "t4": 3,
+    "detour": 16,
+    "poursuite": 8,
+    "bilan": 6
+  },
+  "titles": {
+    "A6": "A6 · Planificateur",
+    "T4-42-250016-A0": "T4 · Réseau seul",
+    "T4-42-250016-Q07": "T4 · Assisté par Q07",
+    "T5-42-125024-A0": "T5 · Réseau seul · 42",
+    "T5-43-125024-D0": "T5 · Planification D0 · 43"
+  },
+  "chapters": [
+    [
+      "g0",
+      "g0",
+      8,
+      "Le premier mouvement",
+      "Même sans entraînement, le réseau produit une action. Il ne trouve aucune pomme ici.",
+      [
+        [0, 0, "Réseau initialisé"],
+        [6, 34, "Sur ce départ, le serpent tourne sans collecter."],
+        [7, 150, "… Inactivité après 150 pas"],
+        [8, 150, "Fin"]
+      ]
+    ],
+    [
+      "g100",
+      "g100",
+      8,
+      "La première pomme",
+      "Même plateau, nouveaux poids. Le serpent atteint sa première pomme au deuxième pas.",
+      [
+        [0, 0, "Départ commun"],
+        [2, 1, "La pomme est devant lui."],
+        [3, 2, "Première collecte"],
+        [8, 32, "Une pomme"]
+      ]
+    ],
+    [
+      "g500",
+      "g500",
+      10,
+      "Un départ prometteur",
+      "Deux pommes dans cet exemple. Le score de validation résume 90 parties.",
+      [
+        [0, 0, "Même départ"],
+        [4, 19, "Une autre pomme approche."],
+        [7, 22, "Deuxième collecte"],
+        [9, 24, "Collision avec un obstacle"],
+        [10, 24, "Fin"]
+      ]
+    ],
+    [
+      "g1000",
+      "g1000",
+      10,
+      "Comparer plusieurs parties",
+      "Même score local que G500, mais une meilleure moyenne de validation.",
+      [
+        [0, 0, "Même départ"],
+        [5, 16, "Deuxième pomme"],
+        [9, 36, "Collision avec un obstacle"],
+        [10, 36, "Fin"]
+      ]
+    ],
+    [
+      "g2500",
+      "g2500",
+      11,
+      "Apprendre à collecter",
+      "Le serpent enchaîne plusieurs prises. Suivez sa tête autour des obstacles.",
+      [
+        [0, 0, "Même départ"],
+        [4, 9, "En approche"],
+        [6, 10, "Deuxième pomme"],
+        [11, 26, "Troisième pomme"]
+      ]
+    ],
+    [
+      "g5000",
+      "g5000",
+      11,
+      "La tendance se confirme",
+      "La moyenne progresse même si cette partie rapporte moins de pommes que celle de G2500.",
+      [
+        [0, 0, "Même départ"],
+        [4, 15, "La tête se rapproche du fruit."],
+        [6, 16, "Deuxième pomme"],
+        [11, 38, "Troisième pomme"]
+      ]
+    ],
+    [
+      "g8000",
+      "g8000",
+      11,
+      "Un corps plus long",
+      "Chaque pomme ajoute une case au serpent. Les chemins se referment.",
+      [
+        [0, 0, "Même départ"],
+        [3, 20, "Deux pommes"],
+        [4, 493, "… Derniers coups"],
+        [10, 504, "Collision avec le corps"],
+        [11, 504, "Fin"]
+      ]
+    ],
+    [
+      "g11000",
+      "best-11000",
+      11,
+      "Le jalon retenu",
+      "G11000 arrive en tête en validation. Il peut encore heurter son propre corps.",
+      [
+        [0, 0, "Même départ"],
+        [2, 10, "Deux pommes"],
+        [3, 364, "… Derniers coups"],
+        [9, 374, "Collision avec le corps"],
+        [11, 374, "Fin"]
+      ]
+    ],
+    [
+      "g12000",
+      "g12000",
+      14,
+      "Savoir quand s’arrêter",
+      "Plus d’entraînement ne garantit pas une meilleure validation. Le choix reste G11000.",
+      [
+        [0, 0, "Dernier modèle V1"],
+        [6, 31, "Même départ"],
+        [7, 312, "… Derniers coups"],
+        [12, 323, "Collision avec le corps"],
+        [14, 323, "Fin"]
+      ]
+    ],
+    [
+      "a6",
+      "A6",
+      5,
+      "Planifier sans réseau",
+      "Nouvelle expérience sur un autre départ. A6 examine les sorties accessibles, sans valeur Q.",
+      [
+        [0, 0, "Analyse géométrique"],
+        [5, 23, "Troisième pomme"]
+      ]
+    ],
+    [
+      "t4",
+      "T4-42-250016-A0",
+      5,
+      "Le choix de T4",
+      "Le réseau seul exécute son premier maximum. Q07 utilisera exactement les mêmes poids.",
+      [
+        [0, 0, "Initialisation 42"],
+        [5, 24, "Troisième pomme"]
+      ]
+    ],
+    [
+      "t5",
+      "T5-42-125024-A0",
+      5,
+      "Une autre famille",
+      "T5 brut utilise les poids de l’initialisation 42. Regardez les trois estimations du réseau.",
+      [
+        [0, 0, "Réseau seul"],
+        [5, 24, "Troisième pomme"]
+      ]
+    ],
+    [
+      "d0",
+      "T5-43-125024-D0",
+      5,
+      "Le planificateur D0",
+      "T5 avec D0 utilise l’initialisation 43. Les poids diffèrent aussi de T5 brut.",
+      [
+        [0, 0, "Initialisation 43"],
+        [5, 23, "Troisième pomme"]
+      ]
+    ],
+    [
+      "detour",
+      "detour",
+      34,
+      "Détour · le choix du pas 961",
+      "Même réseau T4, deux stratégies. Les serpents ont pris 59 pommes et n’ont rien collecté depuis 108 déplacements au pas 960.",
+      [
+        [0, 949, "… Avant le désaccord"],
+        [5, 960, "Le réseau propose tout droit, vers l’ouest."],
+        [10, 960, "Q07 tourne vers le nord et prépare 19 coups."],
+        [15, 961, "Le virage écarte les deux trajectoires."],
+        [26, 978, "Q07 suit le plan restant."],
+        [28, 979, "Collecte de Q07 · le compteur repart à zéro."],
+        [32, 1002, "Inactivité de T4 seul · 150 pas sans collecte"],
+        [34, 1002, "Fin de l’extrait"]
+      ]
+    ],
+    [
+      "poursuite",
+      "poursuite",
+      20,
+      "Poursuite · l’avantage s’inverse",
+      "Autre départ, niveau difficile. Le plafond interrompt les deux parcours. Comparez avec la fin naturelle.",
+      [
+        [0, 1488, "… Approche du plafond"],
+        [5, 1500, "Plafond atteint · deux interruptions"],
+        [11, 1699, "… Sortie de grille de Q07"],
+        [14, 3595, "… Fin naturelle · le réseau seul termine devant"],
+        [20, 3595, "Fin"]
+      ]
+    ],
+    [
+      "bilan",
+      "result",
+      12,
+      "Que gagne-t-on avec Q07 ?",
+      "Sur les mêmes départs, l’assistance améliore la moyenne. Elle peut aussi coûter des pommes.",
+      [
+        [0, 0, "Test indépendant · fin naturelle"],
+        [12, 0, "Bilan"]
+      ]
+    ]
+  ]
+}

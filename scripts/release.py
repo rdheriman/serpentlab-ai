@@ -58,37 +58,19 @@ def target(env):
         "Verify the free quota for this commit",
     )
     require(re.fullmatch(r"[1-9][0-9]*", env["GITHUB_RUN_ID"]), "Invalid run")
-    require(
-        re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*/serpentlab-ai", env["HF_SPACE"]),
-        "Invalid Space",
-    )
-    require(
-        re.fullmatch(
-            r"https://[a-z0-9][a-z0-9-]*\.static\.hf\.space", env["SPACE_ORIGIN"]
-        ),
-        "Invalid direct origin",
-    )
-    require(re.fullmatch(SHA, env["SPACE_PARENT"]), "Verify the current Space revision")
-    if env["M06_MODE"] == "paired":
-        require(
-            re.fullmatch(
-                r"https://[a-z0-9][a-z0-9-]*\.onrender\.com", env["API_ORIGIN"]
-            ),
-            "Invalid API origin",
-        )
-        require(
-            re.fullmatch(r"srv-[a-z0-9]+", env["RENDER_SERVICE_ID"]), "Invalid service"
-        )
-    else:
-        require(
-            env["M06_MODE"] == "standalone"
-            and not env["API_ORIGIN"]
-            and not env["RENDER_SERVICE_ID"],
-            "Invalid fallback",
-        )
+    for key, expected in {
+        "HF_SPACE": "rdherimanana/serpentlab-ai",
+        "SPACE_ORIGIN": "https://rdherimanana-serpentlab-ai.static.hf.space",
+        "RENDER_SERVICE_ID": "srv-dcqbnqrl550s73b949n0",
+        "API_ORIGIN": "https://serpentlab-api-91vi.onrender.com",
+        "M06_MODE": "paired",
+        "SPACE_PARENT": "247d301b08caa7ab73a8e6f5ced866f00a39b74f",
+    }.items():
+        require(env[key] == expected, "Check production target " + key)
     repo = "https://github.com/" + REPO
     return {
         "api": env["API_ORIGIN"],
+        "apiV2": env["API_ORIGIN"] + "/v2/decide",
         "repository": repo,
         "pipeline": repo + "/actions/runs/" + env["GITHUB_RUN_ID"],
     }
@@ -106,8 +88,22 @@ def inventory(site):
     }
 
 
+@cache
+def resources():
+    return {
+        name.replace("compat/", "assets/", 1): expected
+        for expected, name in (
+            line.split("  ")
+            for line in Path("resources/v2.sha256").read_text().splitlines()
+        )
+        if name.startswith(("live/", "replay/", "study/", "story/", "compat/"))
+    }
+
+
 def allowed(name):
-    return name in FILES | v1_files() or bool(
+    return name in FILES | v1_files() | resources().keys() | {
+        "story/catalogue.json"
+    } or bool(
         re.fullmatch(r"assets/[\w-][\w.-]*\.(?:css|js|woff2|wasm)", name, re.ASCII)
     )
 
@@ -137,7 +133,18 @@ def extract(archive, destination, env):
             names.add(name)
             if item.isdir():
                 require(
-                    name in {".", "assets", "m03", "m03/models"}, "Unexpected directory"
+                    name
+                    in {
+                        ".",
+                        "assets",
+                        "m03",
+                        "m03/models",
+                        "replay",
+                        "live",
+                        "story",
+                        "study",
+                    },
+                    "Unexpected directory",
                 )
                 continue
             require(
@@ -149,7 +156,7 @@ def extract(archive, destination, env):
             size += item.size
             require(0 < item.size and size <= 32 * 1024 * 1024, "Invalid site size")
         require(
-            FILES | v1_files() <= names
+            FILES | v1_files() | resources().keys() | {"story/catalogue.json"} <= names
             and sum(n.endswith(".wasm") for n in names) == 1,
             "Incomplete site",
         )
@@ -159,6 +166,8 @@ def extract(archive, destination, env):
         (destination / "README.md").read_bytes() == Path("web/space.md").read_bytes(),
         "Unexpected Space metadata",
     )
+    for name, expected in resources().items():
+        require(digest(destination / name) == expected, "Altered V2 resource")
     if public:
         require(
             (destination / "config.js").read_text() == config(env),
@@ -181,7 +190,7 @@ def extract(archive, destination, env):
 if __name__ == "__main__":
     match sys.argv[1:]:
         case ["configure"]:
-            Path("web/dist/config.js").write_text(config(os.environ))
+            (SITE / "config.js").write_text(config(os.environ))
         case ["seal"]:
             (SITE / VERSION).write_text(
                 json.dumps(marker(os.environ, SITE), sort_keys=True, indent=2) + "\n"

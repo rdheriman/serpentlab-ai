@@ -9,10 +9,9 @@ import {
   type Examples,
   type Scene,
 } from "./data.ts";
-import { Lab } from "./game.ts";
+import { Lab, Match } from "./game.ts";
 import { Inspector } from "./inspector.ts";
 import { layout } from "./layout.ts";
-import { metrics } from "./metrics.ts";
 import { $, fmt, icon, options, reasons, titles, dir } from "./ui.ts";
 
 document.body.innerHTML = layout;
@@ -24,6 +23,9 @@ const canvas = $<HTMLCanvasElement>("board"),
   scene = $<HTMLSelectElement>("scene"),
   seed = $<HTMLInputElement>("seed");
 let examples: Examples | undefined, data: Catalogue | undefined;
+let recording: Pick<import("./replay.ts").Replay, "sync" | "pause"> | undefined;
+let studio: import("./studio/studio.ts").Studio | undefined;
+let deferred = import.meta.env.MODE === "live";
 const paint = () =>
   draw(
     canvas,
@@ -32,7 +34,12 @@ const paint = () =>
     lab.view === "watch" && inspector.panel === "vision",
   );
 new ResizeObserver(paint).observe(canvas);
+// A direct story link has no need for the background game or its CPU runtime.
+let storyFirst =
+  import.meta.env.MODE === "evolution" &&
+  /^#(evolution|integrale)(?:\/|$)/.test(location.hash);
 function render() {
+  if (storyFirst) return;
   verification.render(data);
   const { view, game: g, playing, busy } = lab,
     s = g.state,
@@ -42,13 +49,22 @@ function render() {
   $("title").textContent = titles[view];
   $("scene-tools").hidden = !watch;
   $("status").hidden = !arena;
-  $("game").hidden = !arena;
-  $("metrics").hidden = arena;
+  if (!studio || arena) $("metrics").hidden = arena;
+  const recorded = studio?.sync(view) ?? recording?.sync(watch) ?? false;
+  $("game").hidden = !arena || recorded;
   for (const b of document.querySelectorAll<HTMLElement>("nav [data-view]"))
     b.setAttribute("aria-current", b.dataset.view === view ? "page" : "false");
+  if (recorded) return;
+  if (deferred && view !== "human") {
+    deferred = false;
+    void init();
+    return;
+  }
   if (!arena) {
     void inspector.render();
-    void metrics(view, data);
+    void import("./metrics.ts").then(({ metrics }) => {
+      if (lab.view === view) return metrics(view, data);
+    });
     return;
   }
   const loading = watch && (busy || (!lab.prediction && !s.end_reason));
@@ -192,6 +208,8 @@ $("theme").onclick = () => {
   }
 };
 $("about").onclick = () => {
+  recording?.pause();
+  studio?.pause();
   lab.pause();
   $<HTMLDialogElement>("info").showModal();
 };
@@ -200,7 +218,7 @@ $("phases").onclick = () => {
   $<HTMLDialogElement>("info").close();
   lab.switchTo("learning");
 };
-async function init() {
+async function init(generation?: string) {
   lab.busy = true;
   render();
   const initial = lab.revision;
@@ -217,9 +235,15 @@ async function init() {
       examples = undefined;
       throw Error("Exemples incompatibles");
     }
-    if (lab.revision === initial) await show("detour");
+    if (lab.revision === initial && lab.view === "watch" && generation)
+      lab.choose(data.models[generation]);
+    else if (lab.revision === initial && lab.view === "watch")
+      await show("detour");
     else if (lab.view === "watch" && !lab.prediction) await lab.refresh();
-    else render();
+    else {
+      lab.busy = false;
+      render();
+    }
   } catch {
     lab.busy = false;
     lab.error =
@@ -227,4 +251,41 @@ async function init() {
     render();
   }
 }
-void init();
+if (import.meta.env.MODE === "m09") {
+  const { Replay } = await import("./replay.ts");
+  recording = new Replay(() => (lab.playing ? lab.pause() : render()));
+}
+if (import.meta.env.MODE === "studio" || import.meta.env.MODE === "evolution") {
+  const { Studio } = await import("./studio/studio.ts");
+  studio = new Studio(lab, (id, setup) => {
+    lab.cancel();
+    lab.view = "watch";
+    if (id && setup) {
+      lab.watch = new Match(setup.level, setup.seed);
+      lab.prediction = undefined;
+    }
+    if (!data) void init(id);
+    else if (id) lab.choose(data.models[id]);
+    else render();
+  });
+  render();
+  if (import.meta.env.MODE === "evolution") {
+    const { install } = await import("./evolution/index.ts");
+    install(lab, studio);
+    if (storyFirst) {
+      const box = $<HTMLDialogElement>("evolution");
+      const resume = () => {
+        if (box.open) return;
+        box.removeEventListener("close", resume);
+        storyFirst = false;
+        render();
+      };
+      box.addEventListener("close", resume);
+      resume();
+    }
+  }
+} else if (import.meta.env.MODE === "live") {
+  const { Live } = await import("./live/live.ts");
+  recording = new Live(() => (lab.playing ? lab.pause() : render()));
+  render();
+} else void init();

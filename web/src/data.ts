@@ -52,10 +52,15 @@ export interface Examples {
 }
 export const assetUrl = (path: string) =>
   new URL("m03/" + path, document.baseURI);
+const readings = new Map<string, unknown>();
 export async function json<T>(path: string): Promise<T> {
+  if (readings.has(path)) return readings.get(path) as T;
   const r = await fetch(assetUrl(path));
   if (!r.ok) throw Error("Données locales indisponibles.");
-  return r.json();
+  const data: unknown = await r.json();
+  if (["studio", "evolution"].includes(import.meta.env?.MODE))
+    readings.set(path, data);
+  return data as T;
 }
 export async function catalogue() {
   const c = await json<Catalogue>("catalogue.json");

@@ -66,6 +66,8 @@ await browserTest(async (browser, url) => {
         globalThis.SERPENTLAB = { api };
       }, base);
     await page.goto(url, { waitUntil: "networkidle" });
+    if (await page.locator("#sl-legacy").count())
+      await page.click("#sl-legacy");
     await page.waitForSelector(".chosen");
     assert.equal(requests, 0);
     const release = (name) =>
@@ -273,6 +275,8 @@ await browserTest(async (browser, url) => {
     await page.context().setOffline(false);
     await page.route("**/*.onnx", (r) => r.abort());
     await page.reload({ waitUntil: "networkidle" });
+    if (await page.locator("#sl-legacy").count())
+      await page.click("#sl-legacy");
     await page.waitForSelector("#feedback:not(:empty)");
     await page.click("nav [data-view=human]");
     await page.keyboard.press("ArrowUp");

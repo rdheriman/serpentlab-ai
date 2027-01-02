@@ -13,6 +13,9 @@ ENV PATH="/app/.venv/bin:$PATH" PYTHONPATH=/app/src PYTHONDONTWRITEBYTECODE=1 \
 COPY --from=dependencies /app/.venv .venv
 COPY src/ src/
 COPY artifacts/ artifacts/
+COPY resources/v2/live/ live/
+COPY resources/v2/swagger/ swagger/
+ENV SERPENTLAB_V2_ROOT=live SERPENTLAB_SWAGGER=swagger
 USER 10001:10001
 EXPOSE 8000
 CMD ["python", "-m", "serpentlab.api"]

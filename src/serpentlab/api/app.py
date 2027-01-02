@@ -78,8 +78,18 @@ class Result(BaseModel):
     q_values: tuple[float, float, float]
 
 
-def create_app(root: Path = PUBLIC) -> FastAPI:
-    app = FastAPI(title="SerpentLab AI", version="1", redoc_url=None)
+def create_app(root: Path = PUBLIC, *, v2_root: Path | None = None) -> FastAPI:
+    swagger = os.getenv("SERPENTLAB_SWAGGER")
+    app = FastAPI(
+        title="SerpentLab AI",
+        version="1",
+        redoc_url=None,
+        docs_url=None if swagger else "/docs",
+    )
+    if swagger:
+        from .swagger import install
+
+        install(app, Path(swagger))
     revision = os.getenv("RENDER_GIT_COMMIT", "")
     counts: Counter[str] = Counter()
     app.add_middleware(PredictionLimit, counts=counts)
@@ -92,7 +102,12 @@ def create_app(root: Path = PUBLIC) -> FastAPI:
     )
 
     @app.exception_handler(RequestValidationError)
-    async def invalid(_: Request, exc: RequestValidationError) -> JSONResponse:
+    async def invalid(request: Request, exc: RequestValidationError) -> JSONResponse:
+        if request.url.path.startswith("/v2/"):
+            return JSONResponse(
+                status_code=422,
+                content={"detail": "État, mémoire ou version incompatible"},
+            )
         # Echoing a non-finite input would break JSON serialization.
         return JSONResponse(
             status_code=422,
@@ -131,7 +146,7 @@ def create_app(root: Path = PUBLIC) -> FastAPI:
         data = path.read_bytes()
         if len(data) != asset.bytes or sha256(data).hexdigest() != asset.sha256:
             raise ValueError("Invalid model fingerprint")
-        return Policy(path)
+        return Policy(data)
 
     @app.get("/health")
     def health() -> dict[str, str]:
@@ -182,4 +197,9 @@ def create_app(root: Path = PUBLIC) -> FastAPI:
             # Runtime errors include native exceptions from ONNX Runtime.
             raise HTTPException(503, "Inférence indisponible") from exc
 
+    configured = os.getenv("SERPENTLAB_V2_ROOT")
+    if configured or v2_root is not None or Path("resources/v2/live").is_dir():
+        from .v2 import register
+
+        register(app, v2_root or Path(configured or "resources/v2/live"), root, session)
     return app

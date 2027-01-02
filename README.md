@@ -5,6 +5,8 @@
 [Swagger](https://serpentlab-api-91vi.onrender.com/docs) ·
 [Pipeline complet nº 13](https://github.com/rdheriman/serpentlab-ai/actions/runs/52720357110)
 
+**Version en ligne** · Le [manifeste du site](https://rdherimanana-serpentlab-ai.static.hf.space/release.json) indique le commit servi et le lien du pipeline. Le lancement nº 13 correspond à la V1. La [V2](docs/v2.md) reste candidate jusqu’à la vérification du même SHA sur le site et dans la [santé de l’API](https://serpentlab-api-91vi.onrender.com/health). La fusion seule ne publie rien.
+
 Le dépôt réunit le paquet Python `serpentlab`, le simulateur TypeScript sous Vite et une API FastAPI facultative.
 Les [décisions de conception](docs/decisions.md) décrivent la grille de jeu prévue.
 Le [guide d’entraînement](docs/training.md) détaille les essais courts du DQN sur CPU.

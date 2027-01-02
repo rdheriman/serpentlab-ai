@@ -107,6 +107,21 @@ export function draw(
     box(x + 0.082, y + 0.082, 0.836, 0.836, 0.215, color);
     box(x + 0.16, y + 0.12, 0.66, 0.09, 0.04, "#ffffff24");
   }
+  if (document.body.classList.contains("evolved") && s.body.length > 1) {
+    const [x, y] = s.body[s.body.length - 1],
+      [a, b] = s.body[s.body.length - 2];
+    ctx.save();
+    ctx.translate(x + 0.5, y + 0.5);
+    ctx.rotate(Math.atan2(b - y, a - x));
+    ctx.beginPath();
+    ctx.moveTo(0.16, -0.21);
+    ctx.lineTo(-0.18, 0);
+    ctx.lineTo(0.16, 0.21);
+    ctx.lineWidth = 0.105;
+    ctx.strokeStyle = "#caffdf";
+    ctx.stroke();
+    ctx.restore();
+  }
   if (s.target) {
     const [x, y] = s.target;
     glow(x + 0.5, y + 0.5, 1.05, "#ff625547");

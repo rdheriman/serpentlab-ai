@@ -1,0 +1,423 @@
+body[data-view="watch"][data-direct="true"] main {
+  --field: clamp(435px, 100svh - 292px, 608px);
+  width: min(calc(var(--field) + 465px), 94%);
+  max-width: none;
+  display: block;
+  padding-top: 0;
+}
+#lv-return {
+  margin-top: 14px;
+  color: var(--green);
+}
+#lv {
+  display: grid;
+  grid-template-columns: minmax(0, var(--field)) minmax(402px, 1fr);
+  grid-template-areas: "header header" "match settings" "match decision" "match help";
+  gap: 16px 24px;
+  grid-template-rows: auto auto auto 1fr;
+  align-items: start;
+  padding-top: 20px;
+}
+.lv-header,
+.lv-rate,
+.lv-summary,
+.lv-proposal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.lv-header {
+  grid-area: header;
+  margin-bottom: 4px;
+}
+.lv-header .flat {
+  color: var(--muted);
+}
+.lv-header .flat svg {
+  color: var(--purple);
+}
+.lv-match {
+  grid-area: match;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.lv-match .stats > div {
+  gap: 5px;
+}
+.lv-field {
+  position: relative;
+  background: var(--deep);
+  border-radius: 15px;
+}
+#lv-end {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  background: #080f1cab;
+  color: white;
+  font: 650 22px var(--display);
+  border-radius: inherit;
+}
+.lv-controls {
+  display: grid;
+  grid-template-columns: 44px 44px 1fr 44px minmax(90px, 23%);
+  gap: 8px;
+}
+#lv-play {
+  min-width: 0;
+  padding: 0 5px;
+}
+#lv-speed {
+  padding: 0 22px 0 9px;
+  font-size: 13px;
+}
+.lv-controls .select svg:last-child {
+  right: 5px;
+}
+.lv-rate,
+.lv-details,
+#lv-help,
+.lv-summary,
+.lv-proposal,
+.lv-why {
+  color: var(--muted);
+  font-size: 13px;
+}
+.lv-rate {
+  flex-wrap: wrap;
+}
+#lv-label,
+.lv-summary b,
+#lv-info b {
+  color: var(--text);
+}
+#lv-settings {
+  grid-area: settings;
+}
+#lv-badge {
+  margin-left: auto;
+  letter-spacing: 0;
+  font-family: Manrope, sans-serif;
+  color: var(--green);
+}
+.lv-fields,
+.lv-values {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+.lv-fields > div {
+  min-width: 0;
+}
+#lv-decisions {
+  grid-area: decision;
+}
+#lv-info h2 {
+  margin-bottom: 12px;
+}
+#lv-error {
+  color: var(--orange);
+}
+.lv-values {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 7px 0 12px;
+}
+.lv-values > div {
+  padding: 7px 0;
+  background: var(--deep);
+  border-radius: 9px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.lv-values b {
+  display: block;
+  font: 600 17px var(--display);
+}
+.lv-values .lv-max {
+  background: var(--violet);
+}
+#lv-info .lv-max,
+#lv-info .lv-max b,
+.lv-direction.lv-change svg {
+  color: var(--purple);
+}
+.lv-direction {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lv-direction svg {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  padding: 8px;
+  color: var(--green);
+  background: var(--tint);
+}
+.lv-direction.lv-change svg {
+  background: var(--violet);
+}
+.lv-direction b {
+  display: block;
+  font: 650 19px var(--display);
+}
+.lv-why {
+  margin: 8px 0;
+  color: var(--green);
+}
+.lv-summary {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.lv-details {
+  margin-top: 5px;
+  font-size: 12px;
+}
+#lv-help {
+  grid-area: help;
+}
+#lv-help summary {
+  padding: 10px 4px;
+  min-height: 44px;
+}
+#lv-help svg {
+  margin-right: 6px;
+}
+@media (max-height: 810px), (max-width: 950px) {
+  #lv {
+    gap: 10px 16px;
+    padding-top: 10px;
+  }
+  #lv .card {
+    padding: 14px 16px;
+  }
+  #lv .lv-fields {
+    gap: 9px;
+    margin-top: 9px;
+  }
+  #lv label {
+    margin-bottom: 4px;
+  }
+  #lv .lv-match {
+    gap: 8px;
+  }
+  .lv-header {
+    margin: 0;
+  }
+  .lv-header h1 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 940px) {
+  body[data-view="watch"][data-direct="true"] main {
+    width: min(94%, 570px);
+  }
+  #lv {
+    grid-template-columns: 100%;
+    grid-template-areas: "header" "match" "settings" "decision" "help";
+  }
+  #lv-status {
+    white-space: nowrap;
+  }
+  .lv-header {
+    flex-wrap: wrap;
+  }
+  .lv-header .inline {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .lv-header .flat {
+    font-size: 13px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .lv-match .stats span,
+  .lv-rate {
+    font-size: 12px;
+  }
+  #lv .stats svg {
+    display: none;
+  }
+  #lv .stats b {
+    font-size: 18px;
+  }
+  .lv-controls {
+    gap: 4px;
+  }
+}
+@media (max-width: 450px) {
+  #lv .card {
+    padding: 12px;
+  }
+  .lv-fields label {
+    font-size: 11px;
+  }
+  .lv-fields select {
+    font-size: 13px;
+    padding: 0 20px 0 8px;
+  }
+  .lv-fields .select svg:first-child {
+    display: none;
+  }
+  .lv-fields .select svg:last-child {
+    right: 4px;
+  }
+  #lv-play {
+    font-size: 13px;
+  }
+  .lv-controls {
+    grid-template-columns: 44px 44px 1fr 44px 81px;
+  }
+  #lv-speed {
+    font-size: 12px;
+    padding-left: 5px;
+  }
+  .lv-rate {
+    font-size: 11px;
+  }
+  #lv .stats > div {
+    gap: 3px;
+    padding: 0;
+  }
+}
+@media (max-width: 365px) {
+  #lv .stats span,
+  #lv .stats small {
+    font-size: 11px;
+  }
+  #lv .stats b {
+    font-size: 15px;
+  }
+  #lv-play svg,
+  .lv-header .flat svg {
+    display: none;
+  }
+  #lv .lv-fields {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 6px;
+  }
+  #lv .lv-fields select {
+    font-size: 12px;
+  }
+  #lv-speed {
+    padding: 0 14px 0 4px;
+  }
+  #lv .lv-controls .select svg {
+    right: 2px;
+    width: 13px;
+  }
+  #lv-settings label {
+    min-height: 28px;
+    display: flex;
+    align-items: end;
+  }
+  #lv-play {
+    font-size: 12px;
+  }
+  #lv .lv-controls {
+    gap: 2px;
+    grid-template-columns: 44px 44px 1fr 44px 77px;
+  }
+  #lv .lv-header h1 {
+    font-size: 21px;
+  }
+  #lv .lv-rate {
+    font-size: 11px;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) and (min-width: 540px) {
+  body[data-view="watch"][data-direct="true"] main {
+    width: 96%;
+  }
+  #lv {
+    grid-template-columns: minmax(0, 1fr) minmax(282px, 1fr);
+    grid-template-areas: "board stats" "board controls" "board rate" "board header" "decision settings" "help help";
+    grid-template-rows: auto auto auto 1fr auto auto;
+    gap: 6px 12px;
+    padding-top: 6px;
+  }
+  #lv .lv-match {
+    display: contents;
+  }
+  #lv .stats {
+    grid-area: stats;
+  }
+  #lv .stats span,
+  #lv .stats small {
+    font-size: 11px;
+  }
+  #lv .stats b {
+    font-size: 16px;
+  }
+  #lv .lv-field {
+    grid-area: board;
+    width: min(100%, 100svh - 68px);
+    justify-self: center;
+  }
+  #lv .lv-controls {
+    grid-area: controls;
+    grid-template-columns: 44px 44px 1fr 44px 77px;
+    gap: 2px;
+  }
+  #lv-speed,
+  #lv-play {
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  #lv-play svg,
+  .lv-header .flat svg,
+  .lv-fields .select svg:first-child {
+    display: none;
+  }
+  .lv-rate {
+    grid-area: rate;
+    font-size: 11px;
+  }
+  #lv .lv-header h1 {
+    font-size: 19px;
+  }
+  .lv-header .flat {
+    font-size: 12px;
+  }
+  #lv .lv-fields {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  #lv .lv-fields select {
+    padding-left: 9px;
+  }
+  #lv .card {
+    padding: 10px;
+  }
+}
+/* Keep the recorded game's transport in place on short displays. */
+#rp .rp-heading #lv-return {
+  margin: 0;
+}
+@media (max-width: 1160px) {
+  #rp .rp-heading:has(#lv-return) #rp-status {
+    display: none;
+  }
+  #rp .rp-heading #lv-return,
+  #rp .rp-heading:has(#lv-return) #rp-live {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  #rp .rp-heading:has(#lv-return) svg {
+    display: none;
+  }
+}
+@media (max-width: 920px) {
+  #rp .rp-heading:has(#lv-return) {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}

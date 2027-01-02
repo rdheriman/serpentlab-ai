@@ -12,6 +12,9 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
+from gate_v2 import qualify
+from public_api import Service
+
 ROOT = Path("artifacts/m03/v1")
 OUT = Path("runs/m05")
 ORIGINS = [
@@ -211,7 +214,9 @@ def main(tag):
             """import importlib.metadata as meta, json, os, pathlib, sys
 assert os.getuid() != 0 and sys.version_info[:2]==(3,12)
 assert len(list(pathlib.Path("artifacts").rglob("*.onnx")))==10
-assert not pathlib.Path("src/serpentlab/training").exists()
+assert len(list(pathlib.Path("live").glob("*.onnx")))==3
+assert {p.name for p in pathlib.Path("src/serpentlab/training").iterdir()} == {
+    "__init__.py", "observation.py"}
 print(json.dumps({d.name.lower():d.version for d in meta.distributions()}))""",
         )
     )
@@ -244,6 +249,11 @@ print(json.dumps({d.name.lower():d.version for d in meta.distributions()}))""",
             p95_ms=hot[math.ceil(0.95 * len(hot)) - 1],
         )
         validate(base, catalogue, body)
+        report["decisions"] = qualify(
+            Service(
+                base, "http://127.0.0.1:4173", os.environ.get("GITHUB_SHA", "a" * 40)
+            )
+        )
         before = docker("logs", cid).count("POST /predict ")
         subprocess.run(
             ["node", "scripts/api.mjs"],

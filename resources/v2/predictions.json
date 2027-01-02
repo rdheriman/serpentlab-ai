@@ -1,0 +1,183 @@
+{
+  "models": {
+    "best-11000": {
+      "model_id": "best-11000",
+      "sha256": "43598a4fbd2ee8a2384dcd36bad8d42d3775707efd20369dcbe696c067d47017",
+      "rules_version": "serpentlab-m01-m02a-v1",
+      "observation_version": "m02a-57-v1",
+      "action": 2,
+      "q_values": [
+        -3.6678733825683594,
+        -2.142096519470215,
+        -1.5684475898742676
+      ]
+    },
+    "g0": {
+      "model_id": "g0",
+      "sha256": "ebe83f6746c2a86a0bfb6188fd867d8f07e9b652bdc1dbeca808da2b105b56ab",
+      "rules_version": "serpentlab-m01-m02a-v1",
+      "observation_version": "m02a-57-v1",
+      "action": 2,
+      "q_values": [
+        0.03922032564878464,
+        0.03552122041583061,
+        0.16544535756111145
+      ]
+    },
+    "g100": {
+      "model_id": "g100",
+      "sha256": "16791e83c6ec3d4a75782c10a9b28f01488eb19f3e9ddaf09cfa9741c7dd23a4",
+      "rules_version": "serpentlab-m01-m02a-v1",
+      "observation_version": "m02a-57-v1",
+      "action": 0,
+      "q_values": [
+        -0.23094376921653748,
+        -0.5525004267692566,
+        -0.6467440724372864
+      ]
+    },
+    "g1000": {
+      "model_id": "g1000",
+      "sha256": "80743f8607dc674dd37d12394557c1fbdf33a7b096b799bd11e6bc934c03032f",
+      "rules_version": "serpentlab-m01-m02a-v1",
+      "observation_version": "m02a-57-v1",
+      "action": 2,
+      "q_values": [
+        -0.632479190826416,
+        0.6244913935661316,
+        0.9265571236610413
+      ]
+    },
+    "g12000": {
+      "model_id": "g12000",
+      "sha256": "79ed43c9d2b6b2d4e3c4908c2402ab5de51d58b0f57b93153e96e1dc8f901a7c",
+      "rules_version": "serpentlab-m01-m02a-v1",
+      "observation_version": "m02a-57-v1",
+      "action": 2,
+      "q_values": [
+        -3.8382935523986816,
+        -3.2337629795074463,
+        -1.1429705619812012
+      ]
+    },
+    "g2500": {
+      "model_id": "g2500",
+      "sha256": "10e59d09a9af34319e046d00d4d366f6024189e205323a554b02887f99522afa",
+      "rules_version": "serpentlab-m01-m02a-v1",
+      "observation_version": "m02a-57-v1",
+      "action": 1,
+      "q_values": [
+        0.7424551248550415,
+        4.176777362823486,
+        3.060307264328003
+      ]
+    },
+    "g500": {
+      "model_id": "g500",
+      "sha256": "eafd8ae7f63aa15cc49a0777af71edf0f24cc19d3c209ea9ef7cfe44d433dd9d",
+      "rules_version": "serpentlab-m01-m02a-v1",
+      "observation_version": "m02a-57-v1",
+      "action": 2,
+      "q_values": [
+        -0.5291292667388916,
+        -0.2659871280193329,
+        0.001674547791481018
+      ]
+    },
+    "g5000": {
+      "model_id": "g5000",
+      "sha256": "7ef9f1c676aaab52ac3b3ab3d92b1b36807a473bd2946509faf92db45047c9b1",
+      "rules_version": "serpentlab-m01-m02a-v1",
+      "observation_version": "m02a-57-v1",
+      "action": 1,
+      "q_values": [
+        -0.201901376247406,
+        7.220634460449219,
+        2.745068311691284
+      ]
+    },
+    "g8000": {
+      "model_id": "g8000",
+      "sha256": "baf08ab1898d994e9f875542e166ef298ccbe09c7564b4809c31e896111de8dc",
+      "rules_version": "serpentlab-m01-m02a-v1",
+      "observation_version": "m02a-57-v1",
+      "action": 2,
+      "q_values": [
+        -3.5444626808166504,
+        -1.768229603767395,
+        -0.09305143356323242
+      ]
+    },
+    "historical-24000": {
+      "model_id": "historical-24000",
+      "sha256": "eb18f52e64be257df4e4614f020a2c09174906cdf5b62cd240fa4e06af6f7c21",
+      "rules_version": "serpentlab-m01-m02a-v1",
+      "observation_version": "m02a-57-v1",
+      "action": 0,
+      "q_values": [
+        0.14293846487998962,
+        0.07006237655878067,
+        -0.949561595916748
+      ]
+    }
+  },
+  "observation": [
+    0.0,
+    -1.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    0.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    0.0,
+    -1.0,
+    0.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    0.0,
+    -1.0,
+    -1.0,
+    0.0,
+    0.0,
+    -1.0,
+    -1.0,
+    0.0,
+    0.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.6666666865348816,
+    0.0,
+    0.23111110925674438,
+    0.19333332777023315
+  ]
+}

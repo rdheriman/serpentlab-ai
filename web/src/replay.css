@@ -1,0 +1,617 @@
+body[data-view="watch"][data-replay="true"] main {
+  display: block;
+  width: min(1240px, 95%);
+  max-width: none;
+  padding-top: 0;
+}
+#rp,
+#rp-loaded {
+  display: grid;
+  gap: 16px;
+}
+#rp {
+  grid-template-columns: 1fr auto;
+  margin-top: 22px;
+}
+#rp-loaded,
+#rp-message {
+  grid-column: 1/-1;
+}
+#rp-message {
+  padding: 20px;
+  background: var(--card);
+  border-radius: 16px;
+}
+#rp-loaded {
+  grid-template-columns: minmax(0, 2.18fr) minmax(315px, 1fr);
+  align-items: start;
+}
+.rp-heading,
+.rp-picks,
+.rp-head,
+.rp-stats,
+.rp-choice,
+.rp-line,
+.rp-buttons,
+.rp-controls,
+.rp-jumps,
+.rp-kicker,
+#rp-note,
+#rp h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rp-heading {
+  justify-content: space-between;
+}
+#rp h1 {
+  font-size: clamp(21px, 2.4vw, 30px);
+}
+#rp h1 svg {
+  color: var(--green);
+  width: 26px;
+  height: 26px;
+}
+#rp-open {
+  margin-top: 10px;
+  color: var(--green);
+}
+#rp-live {
+  margin-left: auto;
+  color: var(--muted);
+}
+@media (max-width: 1080px) {
+  #rp-status {
+    display: none;
+  }
+}
+.rp-picks .select:first-child {
+  background: var(--violet);
+}
+#rp-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+#rp-tabs {
+  display: none;
+}
+.rp-head,
+.rp-stats,
+.rp-buttons,
+.rp-choice {
+  justify-content: space-between;
+}
+.rp-board,
+#rp-player,
+#rp-analysis {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 10px 28px var(--shadow);
+}
+.rp-board {
+  padding: 0 12px;
+}
+.rp-head {
+  height: 56px;
+}
+.rp-head h2:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+#rp-right .rp-head h2:before {
+  background: var(--purple);
+}
+.rp-head strong {
+  font: 700 25px var(--display);
+}
+.rp-head small {
+  font:
+    600 13px Manrope,
+    sans-serif;
+  vertical-align: middle;
+}
+.rp-stats {
+  min-height: 46px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.rp-stats b {
+  color: var(--text);
+}
+.rp-board canvas {
+  max-width: min(100%, max(300px, 100svh - 434px));
+  margin: auto;
+}
+.rp-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+.rp-totals > div {
+  background: var(--deep);
+  padding: 12px;
+  border-radius: 12px;
+}
+.rp-totals strong {
+  display: block;
+  font: 700 32px var(--display);
+  color: var(--blue);
+}
+.rp-totals div + div strong {
+  color: var(--purple);
+}
+#rp-play svg:not(.lucide-play):not(.lucide-pause) {
+  fill: none;
+}
+#rp-analysis {
+  padding: 20px;
+  align-self: stretch;
+}
+.rp-kicker {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+}
+#rp-analysis h2 {
+  font-size: clamp(21px, 1.8vw, 25px);
+  margin: 8px 0 4px;
+  line-height: 1.2;
+}
+#rp-analysis p {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+#rp-analysis h3 {
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 18px 0 5px;
+}
+.rp-choice {
+  font-size: 14px;
+  min-height: 30px;
+}
+.rp-choice b {
+  white-space: nowrap;
+}
+.rp-choice span {
+  text-align: right;
+}
+.rp-choice svg {
+  color: var(--green);
+}
+.rp-values {
+  padding: 9px;
+  border-radius: 10px;
+  background: var(--deep);
+  margin-top: 7px;
+}
+.rp-q {
+  display: grid;
+  grid-template-columns: 1.15fr repeat(3, 1fr);
+  align-items: center;
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: right;
+}
+.rp-q b {
+  text-align: left;
+}
+.rp-q:first-child {
+  font-size: 12px;
+  color: var(--muted);
+}
+.rp-best {
+  font-weight: 800;
+  color: var(--green);
+}
+#rp-reason {
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 9px 12px;
+  background: var(--violet);
+  color: var(--purple);
+  border-radius: 10px;
+  margin-top: 10px;
+}
+.rp-path {
+  display: block;
+  margin-top: 8px;
+}
+.rp-path:before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  border-top: 2px dashed var(--purple);
+  margin: 0 6px 3px 0;
+}
+#rp-player,
+#rp-note {
+  grid-column: 1/-1;
+}
+#rp-player {
+  padding: 0 16px 13px;
+}
+.rp-line {
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 800;
+}
+#rp-next-step {
+  color: var(--green);
+}
+#rp-position {
+  flex: 1;
+  height: 44px;
+  accent-color: var(--green);
+  cursor: pointer;
+  margin: 0;
+}
+.rp-controls,
+.rp-jumps {
+  gap: 6px;
+}
+#rp-player .square,
+#rp-player .flat {
+  background: var(--deep);
+}
+#rp-player button:hover:enabled:not(.primary) {
+  background: var(--hover);
+}
+.rp-jumps svg {
+  color: var(--purple);
+}
+#rp-note {
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+#rp-note details {
+  margin-left: auto;
+}
+#rp-note summary {
+  color: var(--green);
+  padding-block: 12px;
+}
+#rp-note p {
+  max-width: 78ch;
+}
+/* Keep the transport in place across one or two sets of Q values. */
+@media (min-width: 921px) {
+  #rp-analysis {
+    min-height: 514px;
+  }
+  #rp-pair {
+    align-self: stretch;
+  }
+  .rp-board {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+  }
+  .rp-board canvas {
+    min-width: 0;
+  }
+  .rp-line span {
+    width: 112px;
+  }
+  #rp-next-step {
+    text-align: right;
+  }
+  #rp-play {
+    width: 122px;
+  }
+}
+@media (min-width: 921px) and (max-height: 800px) {
+  #rp {
+    margin-top: 12px;
+  }
+  #rp,
+  #rp-loaded {
+    gap: 10px;
+  }
+  #rp-analysis {
+    padding: 12px 16px;
+    min-height: 452px;
+  }
+  #rp-analysis h3 {
+    margin-top: 8px;
+  }
+  .rp-choice {
+    min-height: 24px;
+  }
+  .rp-head {
+    height: 44px;
+  }
+  .rp-stats {
+    min-height: 36px;
+    font-size: 12px;
+  }
+  .rp-board canvas {
+    max-width: min(100%, max(280px, 100svh - 352px));
+  }
+  #rp-player {
+    padding-bottom: 9px;
+  }
+  #rp-note summary {
+    padding-block: 0;
+  }
+}
+@media (min-width: 921px) and (max-width: 1080px) {
+  #rp-pair {
+    gap: 8px;
+  }
+  .rp-stats {
+    font-size: 11px;
+  }
+  #rp-analysis {
+    padding: 12px;
+  }
+  .rp-board {
+    padding: 0 8px;
+  }
+  .rp-jumps button {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 920px) {
+  body[data-view="watch"][data-replay="true"] main {
+    width: min(94%, 540px);
+  }
+  #rp,
+  #rp-loaded,
+  #rp-pair {
+    grid-template-columns: 100%;
+    gap: 8px;
+  }
+  #rp {
+    margin-top: 8px;
+  }
+  #rp h1 {
+    font-size: 20px;
+  }
+  #rp h1 svg,
+  #rp-live svg,
+  .rp-picks svg:first-child {
+    display: none;
+  }
+  #rp-live {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .rp-picks {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  #rp .select select {
+    font-size: 13px;
+    padding: 0 26px 0 8px;
+  }
+  #rp .select svg:last-child {
+    right: 6px;
+  }
+  #rp-pair {
+    gap: 0;
+  }
+  #rp-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  #rp-tabs button {
+    flex: 1;
+    gap: 5px;
+    font-size: 13px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 0 6px;
+  }
+  #rp-tabs button[aria-pressed="true"] {
+    color: var(--purple);
+    background: var(--violet);
+    border-color: var(--purple);
+  }
+  #rp-tabs b {
+    font: 700 19px var(--display);
+  }
+  .rp-head,
+  #rp-pair[data-side="left"] #rp-right,
+  #rp-pair[data-side="right"] #rp-left {
+    display: none;
+  }
+  .rp-board {
+    background: none;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .rp-board canvas {
+    max-width: min(100%, max(245px, 100svh - 478px));
+  }
+  .rp-stats {
+    min-height: 30px;
+    font-size: 12px;
+  }
+  #rp-player {
+    grid-row: 2;
+    padding: 0 8px 8px;
+  }
+  .rp-buttons {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 6px;
+  }
+  .rp-line {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .rp-controls,
+  .rp-jumps {
+    gap: 4px;
+    justify-content: space-between;
+  }
+  #rp-play {
+    min-width: 44px;
+    flex: 1;
+    font-size: 13px;
+    padding: 0 4px;
+  }
+  .rp-jumps button {
+    font-size: 12px;
+    padding: 0 5px;
+    flex: auto;
+    gap: 4px;
+  }
+  #rp-analysis {
+    padding: 16px;
+  }
+  #rp-note {
+    display: block;
+    line-height: 1.8;
+  }
+  #rp-note b {
+    display: block;
+  }
+}
+@media (max-width: 405px) {
+  #rp h1 {
+    font-size: clamp(16px, 5vw, 20px);
+  }
+  .rp-jumps svg,
+  #rp-play svg {
+    display: none;
+  }
+  #rp .select select {
+    font-size: 12px;
+    padding: 0 22px 0 6px;
+  }
+  #rp-player {
+    padding: 0 5px 5px;
+  }
+  #rp-analysis {
+    padding: 12px;
+  }
+  .rp-q {
+    font-size: 12px;
+  }
+  .rp-choice {
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px), (max-height: 670px) and (orientation: portrait) {
+  #rp {
+    gap: 5px;
+  }
+  #rp {
+    display: flex;
+    flex-direction: column;
+  }
+  #rp-loaded {
+    display: contents;
+  }
+  #rp-pair,
+  #rp-player {
+    order: -1;
+  }
+  .rp-board canvas {
+    max-width: min(100%, max(210px, 100svh - 350px));
+  }
+  #rp-play {
+    font-size: 12px;
+  }
+  .rp-stats {
+    font-size: 11px;
+  }
+  #rp-analysis {
+    order: 1;
+  }
+  #rp-note {
+    order: 2;
+  }
+  #rp-pair,
+  #rp-player {
+    width: 100%;
+  }
+  #rp-player .rp-controls {
+    gap: 2px;
+  }
+  #rp-player .rp-controls .select select {
+    padding-right: 17px;
+    font-size: 11px;
+  }
+  #rp .select svg:last-child {
+    right: 3px;
+    width: 13px;
+  }
+}
+@media (orientation: landscape) and (max-width: 920px) and (min-width: 540px) {
+  body[data-view="watch"][data-replay="true"] main {
+    width: 97%;
+  }
+  #rp {
+    grid-template-columns: min(44%, 100svh - 103px) minmax(0, 1fr);
+    gap: 6px 10px;
+  }
+  #rp-loaded,
+  #rp-pair {
+    display: contents;
+  }
+  .rp-board {
+    grid-area: 1/1/4/2;
+  }
+  #rp-tabs {
+    grid-area: 1/2;
+    margin-bottom: 0;
+  }
+  #rp-player {
+    grid-area: 2/2;
+  }
+  .rp-picks {
+    grid-area: 3/2;
+  }
+  .rp-heading {
+    grid-column: 1/-1;
+    grid-row: 4;
+  }
+  #rp-analysis {
+    grid-column: 1/-1;
+  }
+  .rp-board canvas {
+    max-width: 100%;
+  }
+  #rp h1 {
+    font-size: 17px;
+  }
+  #rp .select select {
+    font-size: 12px;
+  }
+  .rp-jumps svg,
+  #rp-play svg {
+    display: none;
+  }
+  #rp-player {
+    padding-inline: 5px;
+  }
+  #rp-player .rp-controls {
+    gap: 2px;
+  }
+  #rp-analysis {
+    padding: 12px;
+  }
+  .rp-stats {
+    flex-wrap: wrap;
+    gap: 2px;
+    font-size: 11px;
+  }
+}

@@ -13,8 +13,9 @@
     "parity": "npm run build && node scripts/proof.mjs",
     "recette": "npm run parity && node scripts/play.mjs && node scripts/mobile.mjs && node scripts/screens.mjs && node scripts/api.mjs && node scripts/dev.mjs",
     "package": "node scripts/package.mjs",
-    "site": "node scripts/proof.mjs && node scripts/play.mjs && node scripts/mobile.mjs && node scripts/screens.mjs",
-    "preview": "vite preview"
+    "site": "node scripts/proof.mjs && node scripts/player.mjs",
+    "preview": "vite preview",
+    "build:v2": "node scripts/studio.mjs"
   },
   "devDependencies": {
     "playwright": "^1.63.0",

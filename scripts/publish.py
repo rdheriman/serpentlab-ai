@@ -7,20 +7,17 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
+from gate_v2 import qualify
 from public_api import Service, fetch, wait_for
 from release import REPO, SHA, SITE, VERSION, allowed, digest, marker, require, target
 
 RECEIPT = Path("runs/m06/deployment.json")
 
 
-# Only the exact initial Static template created for this project.
-SCAFFOLD = {
-    "index.html": "fef10b4e06879d75c496c1ce3e89410bff1b77bf51220f21570255d1f214580e",
-    "style.css": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4",
-    "README.md": "a81e47a732ffb00f0c9af0605d13a03c477f1ba725c6d7039b631ff2a8f676ba",
-}
+V1 = "2df8e53082e26170fd52ec071a404de3451a9e7c"
+MANIFEST = "d9f126aea4e2fcf3a647b3ccbdbdc5d884ad6f530d36a82a51fb5dc6705cb40a"
 
 
 def hook_url(hook, service, sha):
@@ -36,11 +33,13 @@ def hook_url(hook, service, sha):
     )
     query = parse_qsl(parsed.query, keep_blank_values=True, strict_parsing=True)
     require(
-        len([k for k, v in query if k == "key" and v]) == 1
+        sum(k == "key" for k, _ in query) == 1
+        and any(k == "key" and v for k, v in query)
         and not any(k in {"ref", "imgURL"} for k, v in query),
         "Invalid parameters",
     )
-    return parsed._replace(query=urlencode([*query, ("ref", sha)])).geturl()
+    require(hook == parsed.geturl() and "#" not in hook, "Malformed hook")
+    return hook + "&ref=" + sha
 
 
 def previous(api, env):
@@ -75,14 +74,7 @@ def previous(api, env):
             )
         )
 
-    if VERSION not in names:
-        require(
-            info.sha == "32c743f9731fbf056dd77a9e9edb55a6b1a15fa7"
-            and names == set(SCAFFOLD)
-            and all(digest(cached(k)) == v for k, v in SCAFFOLD.items()),
-            "Not the verified Static starter",
-        )
-        return names
+    require(VERSION in names and digest(cached(VERSION)) == MANIFEST, "Unexpected V1")
     old = json.loads(cached(VERSION).read_bytes())
     require(
         old["project"] == REPO
@@ -91,14 +83,16 @@ def previous(api, env):
         "Unmanaged release",
     )
     require(
-        re.fullmatch(SHA, old["commit"]) and old["commit"] != env["GITHUB_SHA"],
+        old["commit"] == V1 and old["commit"] != env["GITHUB_SHA"],
         "Already published",
     )
     require(
         env["M06_MODE"] == "paired" or not old["config"]["api"],
         "Cannot downgrade working pair",
     )
-    require(set(old["files"]) | {VERSION} == names, "Unmanaged files")
+    managed = set(old["files"]) | {VERSION}
+    require(managed <= names, "Missing V1 files")
+    require(not (names - managed) & marker(env, SITE)["files"].keys(), "Path conflict")
     for name, expected in old["files"].items():
         require(
             allowed(name) and digest(cached(name)) == expected, "Remote edits detected"
@@ -116,6 +110,7 @@ def deploy_api(url, service, record):
     save(record)
     wait_for(service.ready, 720, 15)
     record["first_ms"] = service.validate()
+    record["decisions"] = qualify(service)
     save(record)
 
 
@@ -162,6 +157,22 @@ def verify_main(sha):
     require(result.stdout.splitlines() == [f"{sha}\t{ref}"], "Outdated commit")
 
 
+def unchanged(api, env):
+    target(env)
+    require(
+        api.space_info(env["HF_SPACE"], timeout=20).sha == env["SPACE_PARENT"],
+        "Space revision changed",
+    )
+    verify_main(env["GITHUB_SHA"])
+
+
+def configured_v1(origin):
+    import hashlib
+
+    status, _, raw = fetch(origin + "/" + VERSION)
+    return status == 200 and hashlib.sha256(raw).hexdigest() == MANIFEST
+
+
 def publish(env):
     from huggingface_hub import HfApi
 
@@ -171,8 +182,7 @@ def publish(env):
     token = env.pop("HF_TOKEN", "")
     hook = env.pop("RENDER_DEPLOY_HOOK_URL", "")
     require(token, "Missing Hub token")
-    if urls["api"]:
-        hook = hook_url(hook, env["RENDER_SERVICE_ID"], sha)
+    hook = hook_url(hook, env["RENDER_SERVICE_ID"], sha)
     require(
         json.loads((SITE / VERSION).read_bytes()) == marker(env, SITE),
         "Package modified",
@@ -193,9 +203,31 @@ def publish(env):
         **urls,
     }
     save(record)
-    if urls["api"]:
-        stage("Render and API verification")
-        deploy_api(hook, Service(urls["api"], env["SPACE_ORIGIN"], sha), record)
+    origin = env["SPACE_ORIGIN"]
+    require(configured_v1(origin), "Site V1 changed")
+    current = Service(urls["api"], origin, V1)
+    wait_for(current.ready, 150)
+    current.prediction()
+    service = Service(urls["api"], origin, sha)
+    stage("Render and API verification")
+    unchanged(api, env)
+    deploy_api(hook, service, record)
+    stage("V1 browser against new API")
+    require(configured_v1(origin), "V1 changed")
+    subprocess.run(
+        ["node", "scripts/api.mjs"],
+        cwd="web",
+        check=True,
+        timeout=180,
+        env={
+            "PATH": os.environ["PATH"],
+            "HOME": os.environ["HOME"],
+            "SERPENTLAB_PUBLIC": origin,
+            "API_ORIGIN": urls["api"],
+        },
+    )
+    require(service.ready(), "API revision changed")
+    unchanged(api, env)
     stage("Space commit")
     revision = commit_site(api, env, old)
     record["space_revision"] = revision
@@ -226,6 +258,9 @@ def publish(env):
     )
     require(digest(Path(stored)) == digest(SITE / "index.html"), "HTML mismatch")
     wait_for(live, 300)
+    require(service.ready(), "Service changed")
+    record["manifest_sha256"] = digest(SITE / VERSION)
+    save(record)
 
 
 def stage(name):
