@@ -1,0 +1,49 @@
+{
+  "contract": "2.0",
+  "rules": "serpentlab-m01-m02a-v1",
+  "version": "60c7fa904e44b47f0176e61b6bfd25b18feb27d7416aa47faf5fe17e1494dc93",
+  "agents": {
+    "G11000": {
+      "available": true,
+      "model": "best-11000",
+      "weights": "43598a4fbd2ee8a2384dcd36bad8d42d3775707efd20369dcbe696c067d47017",
+      "inputs": 57,
+      "memory": "none"
+    },
+    "T4-42-250016-A0": {
+      "available": true,
+      "model": "T4-42-250016",
+      "weights": "0ab3679fe37f5873bb03063d9bafa02ffcaef14f743ff32e3cf3828958de1481",
+      "inputs": 72,
+      "memory": "none"
+    },
+    "T4-42-250016-Q07": {
+      "available": true,
+      "model": "T4-42-250016",
+      "weights": "0ab3679fe37f5873bb03063d9bafa02ffcaef14f743ff32e3cf3828958de1481",
+      "inputs": 72,
+      "memory": "route-retry"
+    },
+    "T5-42-125024-A0": {
+      "available": true,
+      "model": "T5-42-125024",
+      "weights": "5061fa43ebef1f2935ecf2c0c008d61c0e168a33d5b80ab88fd72ee3ef63d402",
+      "inputs": 72,
+      "memory": "none"
+    },
+    "T5-43-125024-D0": {
+      "available": true,
+      "model": "T5-43-125024",
+      "weights": "8109d14b2db5be3b95419202038cab849b4c16535ef91d47ccdf8c9cc28f80ef",
+      "inputs": 72,
+      "memory": "route"
+    },
+    "A6": {
+      "available": true,
+      "model": null,
+      "weights": null,
+      "inputs": null,
+      "memory": "visits"
+    }
+  }
+}

@@ -23,11 +23,11 @@ ENV = dict(
     GITHUB_SHA="b" * 40,
     M06_FREE_SHA="b" * 40,
     PUBLISH="true",
-    HF_SPACE="example/serpentlab-ai",
-    SPACE_ORIGIN="https://unit.static.hf.space",
-    SPACE_PARENT="a" * 40,
-    API_ORIGIN="https://unit.onrender.com",
-    RENDER_SERVICE_ID="srv-unit",
+    HF_SPACE="rdherimanana/serpentlab-ai",
+    SPACE_ORIGIN="https://rdherimanana-serpentlab-ai.static.hf.space",
+    SPACE_PARENT="247d301b08caa7ab73a8e6f5ced866f00a39b74f",
+    API_ORIGIN="https://serpentlab-api-91vi.onrender.com",
+    RENDER_SERVICE_ID="srv-dcqbnqrl550s73b949n0",
     M06_MODE="paired",
 )
 
@@ -69,7 +69,10 @@ class PublicationTests(unittest.TestCase):
             ("PUBLISH", "false"),
             ("GITHUB_REPOSITORY", "example/fork"),
             ("GITHUB_RUN_ATTEMPT", "2"),
-            ("SPACE_ORIGIN", "https://unit.static.hf.space.invalid"),
+            (
+                "SPACE_ORIGIN",
+                "https://rdherimanana-serpentlab-ai.static.hf.space.invalid",
+            ),
             ("API_ORIGIN", "http://localhost"),
             ("M06_FREE_SHA", "c" * 40),
             ("M06_MODE", "standalone"),
@@ -78,7 +81,8 @@ class PublicationTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 target({**ENV, key: bad})
         offline = dict(ENV, M06_MODE="standalone", RENDER_SERVICE_ID="", API_ORIGIN="")
-        self.assertEqual(target(offline)["api"], "")
+        with self.assertRaises(ValueError):
+            target(offline)
 
     def test_workflow(self):
         import yaml
@@ -109,9 +113,11 @@ class PublicationTests(unittest.TestCase):
     def test_reference_preserves_query(self):
         # Construct a nonfunctional placeholder in memory only.
         parsed = urlsplit("https://api.render.com")._replace(
-            path="/deploy/srv-unit", query="other=2&key=sample&other=3"
+            path="/deploy/srv-dcqbnqrl550s73b949n0",
+            query="other=%2f&key=sample&other=3",
         )
         result = hook_url(parsed.geturl(), ENV["RENDER_SERVICE_ID"], ENV["GITHUB_SHA"])
+        self.assertEqual(result, parsed.geturl() + "&ref=" + ENV["GITHUB_SHA"])
         self.assertEqual(
             parse_qsl(urlsplit(result).query),
             [*parse_qsl(parsed.query), ("ref", ENV["GITHUB_SHA"])],
@@ -217,3 +223,45 @@ class PublicationTests(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 verify_prediction({**answer, **change})
+
+    def test_wrong_destination_and_concurrent_change(self):
+        from publish import unchanged
+
+        for change in [
+            dict(HF_SPACE="other/serpentlab-ai"),
+            dict(SPACE_ORIGIN="https://other.static.hf.space"),
+            dict(RENDER_SERVICE_ID="srv-other"),
+            dict(API_ORIGIN="https://other.onrender.com"),
+            dict(SPACE_PARENT="a" * 40),
+        ]:
+            with self.assertRaises(ValueError):
+                target({**ENV, **change})
+        api = Mock()
+        api.space_info.return_value.sha = "c" * 40
+        with self.assertRaises(ValueError):
+            unchanged(api, ENV)
+        api.create_commit.assert_not_called()
+
+    def test_decision_gate(self):
+        from gate_v2 import compare
+
+        expected = dict(action=2, plan="21", q_values=[0, 1, 2])
+        compare(dict(expected, q_values=[0, 1, 2.000001]), expected)
+        for diff in [dict(plan="22"), dict(action=0), dict(q_values=[0, 1, 2.01])]:
+            with self.assertRaises(ValueError):
+                compare({**expected, **diff}, expected)
+
+    def test_new_service_failure(self):
+        service = Mock()
+        with (
+            patch(
+                "publish.fetch", return_value=(200, {}, b'{"id":"dep-unit"}')
+            ) as post,
+            patch("publish.wait_for"),
+            patch("publish.save"),
+            patch("publish.qualify", side_effect=ValueError("disagreement")),
+        ):
+            with self.assertRaises(ValueError):
+                deploy_api("", service, {})
+        post.assert_called_once()
+        service.validate.assert_called_once()

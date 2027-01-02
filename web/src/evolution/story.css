@@ -1,0 +1,707 @@
+body:not([data-view="learning"]) #ev-study {
+  display: none;
+}
+#ev-study {
+  margin: 8px auto;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#evolution,
+.ev-modal {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  padding: 18px;
+  max-height: 96dvh;
+  overscroll-behavior: contain;
+}
+#evolution {
+  --film: min(50vw, 100dvh - 275px, 620px);
+  border: 0;
+  border-radius: 0;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background:
+    radial-gradient(ellipse at 28% 45%, var(--tint), transparent 60%), var(--bg);
+  padding: 0 max(12px, 4vw);
+}
+#evolution[open] {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+}
+.ev-top,
+.ev-stats,
+.ev-actions,
+.ev-time {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.ev-actions {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.ev-top,
+#ev-bottom,
+#ev-main,
+#ev-end {
+  width: min(100%, 1160px);
+  margin: auto;
+  min-width: 0;
+}
+.ev-top {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+#evolution select,
+.ev-modal select {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  width: auto;
+  min-width: 0;
+  padding: 0 10px;
+  max-width: 100%;
+  min-height: 44px;
+  appearance: auto;
+}
+#ev-list {
+  flex: 1;
+  max-width: 490px !important;
+  margin-right: auto;
+}
+#ev-main {
+  display: grid;
+  grid-template-columns: var(--film) minmax(0, 1fr);
+  gap: clamp(20px, 5vw, 76px);
+  align-items: center;
+  justify-content: center;
+  max-width: calc(var(--film) + 535px);
+}
+.ev-scene {
+  min-width: 0;
+}
+.ev-stats {
+  justify-content: space-between;
+  color: var(--muted);
+  padding: 8px 0;
+  font-size: 14px;
+}
+.ev-stats b,
+.ev-stats strong {
+  font: 700 18px var(--display);
+  color: var(--text);
+}
+.ev-stats strong,
+#ev-train,
+#ev-graph b,
+#ev-detail b {
+  color: var(--green);
+}
+.ev-copy,
+.ev-modal,
+#ev-end {
+  line-height: 1.5;
+}
+.ev-tag {
+  font-size: 12px;
+  color: var(--purple);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.ev-copy h2,
+#ev-end h2 {
+  font: 700 clamp(23px, 2.6vw, 40px)/1.08 var(--display);
+  letter-spacing: -0.035em;
+  margin: 12px 0 18px;
+}
+#ev-caption {
+  font-weight: 750;
+  font-size: clamp(16px, 1.5vw, 20px);
+}
+#ev-detail {
+  margin-top: 10px;
+  padding: 12px 15px;
+  border-left: 3px solid var(--green);
+  background: var(--tint);
+  border-radius: 0 12px 12px 0;
+}
+#ev-detail div {
+  font-size: 13px;
+}
+.ev-copy p,
+.ev-modal p,
+#ev-end p {
+  color: var(--muted);
+  margin: 12px 0;
+}
+#ev-graph:not(:empty) {
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 14px;
+  border-radius: 14px;
+  margin-top: 14px;
+}
+#ev-graph svg {
+  width: 100%;
+  display: block;
+  height: 86px;
+}
+#ev-bottom {
+  padding: 6px 0 14px;
+  border-top: 1px solid var(--line);
+}
+.ev-time {
+  font-variant-numeric: tabular-nums;
+}
+.ev-time input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--green);
+  height: 44px;
+}
+#ev-play {
+  background: var(--button);
+  color: #102339;
+  width: 72px;
+}
+.ev-modal label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 6px 0;
+}
+.ev-modal select {
+  flex: 1;
+  width: 100% !important;
+  margin-bottom: 6px;
+}
+.ev-modal .ev-actions {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.ev-modal summary {
+  cursor: pointer;
+  color: var(--green);
+}
+#ev-end {
+  max-width: 750px;
+  text-align: center;
+}
+.ev-means,
+.ev-bars {
+  display: flex;
+  margin: 18px 0;
+  gap: 8px;
+}
+.ev-means > div {
+  flex: 1;
+  background: var(--card);
+  padding: 20px 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.ev-means b {
+  display: block;
+  color: var(--green);
+  font: 700 clamp(23px, 4vw, 44px) var(--display);
+}
+.ev-bars {
+  gap: 2px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ev-bars i {
+  height: 10px;
+  background: var(--green);
+}
+.ev-bars i + i {
+  background: var(--muted);
+}
+.ev-bars i:last-child {
+  background: var(--orange);
+}
+#ev-info:empty {
+  display: none;
+}
+@media (max-width: 960px) {
+  #sl-toolbar {
+    flex-wrap: wrap;
+  }
+  #ev-launch {
+    margin: auto;
+  }
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  #evolution {
+    --film: min(100%, 44dvh);
+    padding: 0 10px;
+  }
+  #evolution[open] {
+    gap: 3px;
+  }
+  .ev-top {
+    display: grid;
+    grid-template-columns: 1fr repeat(3, 44px);
+    gap: 4px;
+    padding: 4px 0;
+  }
+  #ev-list {
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  #ev-main {
+    grid-template-columns: 100%;
+    gap: 6px;
+  }
+  .ev-scene {
+    width: var(--film);
+    margin: auto;
+  }
+  .ev-stats {
+    font-size: 12px;
+    padding: 4px 0;
+    gap: 2px;
+  }
+  .ev-stats b,
+  .ev-stats strong {
+    font-size: 14px;
+  }
+  .ev-copy {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .ev-copy h2 {
+    font-size: 20px;
+    margin: 5px 0;
+  }
+  #ev-detail {
+    padding: 5px 8px;
+    margin-top: 4px;
+  }
+  #ev-caption {
+    font-size: 14px;
+  }
+  #ev-graph:not(:empty) {
+    padding: 8px;
+  }
+  #ev-graph svg {
+    height: 48px;
+  }
+  #ev-bottom {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg);
+    padding: 0 0 5px;
+  }
+  #ev-bottom .ev-actions {
+    gap: 3px;
+  }
+  #ev-bottom button,
+  #ev-bottom select {
+    font-size: 12px;
+    padding: 0 4px;
+    width: auto;
+    min-width: 44px;
+  }
+  #ev-main .ev-copy {
+    max-height: max(120px, 100dvh - min(100vw - 20px, 44dvh) - 268px);
+    overflow: auto;
+  }
+  .ev-tag {
+    font-size: 11px;
+  }
+  #ev-end {
+    font-size: 13px;
+  }
+  .ev-means {
+    gap: 3px;
+  }
+  .ev-means > div {
+    padding: 10px 2px;
+  }
+  .ev-means b {
+    font-size: 20px;
+  }
+}
+@media (max-height: 565px) and (orientation: landscape) {
+  #evolution {
+    --film: min(43vw, 100dvh - 180px);
+    padding: 0 8px;
+  }
+  #evolution[open] {
+    gap: 0;
+  }
+  .ev-top {
+    padding: 2px 0;
+    gap: 4px;
+  }
+  #ev-main {
+    gap: 16px;
+  }
+  .ev-copy {
+    overflow: auto;
+    max-height: calc(100dvh - 110px);
+    font-size: 13px;
+  }
+  .ev-copy h2 {
+    font-size: 18px;
+    margin: 4px 0;
+  }
+  #ev-detail {
+    padding: 6px;
+    margin-top: 4px;
+  }
+  #ev-caption {
+    font-size: 14px;
+  }
+  #ev-bottom {
+    display: flex;
+    align-items: center;
+    padding: 3px 0;
+    gap: 4px;
+  }
+  #ev-bottom .ev-actions,
+  .ev-time {
+    gap: 4px;
+  }
+  .ev-time {
+    flex: 1;
+    font-size: 12px;
+  }
+  #evolution select,
+  #ev-bottom button {
+    min-width: 44px;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  #ev-play {
+    width: 44px;
+  }
+  .ev-stats {
+    font-size: 11px;
+    padding: 2px 0;
+    gap: 2px;
+  }
+  .ev-stats b,
+  .ev-stats strong {
+    font-size: 12px;
+  }
+  #ev-end {
+    font-size: 12px;
+  }
+  #ev-end h2,
+  #ev-end p,
+  .ev-means,
+  .ev-bars {
+    margin: 4px 0;
+  }
+  .ev-means > div {
+    padding: 2px;
+  }
+}
+
+#ev-board {
+  contain: paint;
+}
+#ev-settings input[type="checkbox"] {
+  width: 22px;
+  flex: none;
+  accent-color: var(--green);
+}
+#ev-settings label:has(input) {
+  cursor: pointer;
+}
+#ev-info:not(:empty) {
+  position: absolute;
+  top: 64px;
+  right: 10px;
+  background: var(--deep);
+  padding: 8px;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.ev-copy {
+  min-width: 0;
+}
+#evolution select {
+  font-weight: 650;
+}
+#ev-agent,
+#ev-score {
+  font-variant-numeric: tabular-nums;
+}
+#ev-score {
+  white-space: nowrap;
+}
+#ev-end b {
+  font-weight: 750;
+}
+@media (max-width: 740px) and (orientation: portrait),
+  (max-height: 565px) and (orientation: landscape) {
+  #ev-detail p {
+    margin: 4px 0;
+  }
+  #ev-detail div {
+    font-size: 12px;
+  }
+  #ev-graph:not(:empty) {
+    padding: 5px 10px;
+    font-size: 13px;
+    line-height: 1.25;
+    margin-top: 6px;
+  }
+  #ev-graph svg {
+    height: 46px;
+  }
+  #ev-bottom .ev-actions {
+    flex-wrap: nowrap;
+  }
+  #ev-fps {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  #ev-bottom #ev-speed {
+    max-width: 64px;
+  }
+  #ev-bottom #ev-see {
+    white-space: normal;
+    line-height: 1.1;
+    max-width: 93px;
+  }
+  #ev-bottom:has(#ev-rate:not([hidden])) #ev-see {
+    font-size: 0;
+    width: 44px;
+    gap: 0;
+  }
+  #ev-bottom:has(#ev-rate:not([hidden])) #ev-see:after {
+    content: "Voir";
+    font-size: 12px;
+  }
+  #ev-end .ev-actions {
+    gap: 4px;
+  }
+  #ev-end button {
+    padding: 0 7px;
+    font-size: 13px;
+  }
+  .ev-copy {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  #ev-intro {
+    order: 4;
+  }
+  .ev-copy > * {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  #evolution {
+    --film: min(100%, 41dvh);
+  }
+  #ev-main .ev-copy {
+    max-height: max(140px, 100dvh - min(100vw - 20px, 41dvh) - 260px);
+  }
+  #ev-train {
+    margin-top: 5px;
+  }
+}
+@media (max-height: 740px) and (orientation: portrait) {
+  #evolution {
+    --film: min(100%, 32dvh);
+  }
+  #ev-main .ev-copy {
+    max-height: max(140px, 68dvh - 251px);
+    font-size: 13px;
+  }
+  .ev-copy h2 {
+    display: none;
+  }
+  .ev-copy #ev-caption {
+    font-size: 13px;
+  }
+  #ev-graph:not(:empty) {
+    margin-top: 2px;
+    padding: 3px 7px;
+  }
+  #ev-graph svg {
+    height: 30px;
+  }
+  #ev-detail {
+    margin-top: 2px;
+    padding: 3px 7px;
+  }
+  #ev-detail div {
+    font-size: 11px;
+  }
+  #ev-train {
+    margin: 1px 0;
+  }
+  .ev-stats {
+    width: calc(100vw - 22px);
+    margin-left: calc(50% - 50vw + 11px);
+    font-size: 12px;
+  }
+  #ev-end p,
+  .ev-bars,
+  .ev-means,
+  #ev-end h2 {
+    margin: 6px 0;
+  }
+  #ev-end h2 {
+    font-size: 21px;
+  }
+}
+@media (max-height: 565px) and (orientation: landscape) {
+  #ev-main {
+    --film: min(38vw, 100dvh - 183px);
+    gap: 24px;
+  }
+  .ev-scene {
+    width: var(--film);
+  }
+  .ev-copy h2 {
+    font-size: 16px;
+  }
+  #ev-caption {
+    font-size: 13px;
+  }
+  #ev-graph:not(:empty) {
+    margin-top: 4px;
+    padding: 2px 7px;
+  }
+  #ev-graph svg {
+    height: 34px;
+  }
+  .ev-copy {
+    max-height: calc(100dvh - 115px);
+    align-self: center;
+  }
+  #ev-end {
+    line-height: 1.2;
+  }
+  #ev-end .ev-tag {
+    font-size: 11px;
+  }
+  #ev-end h2,
+  #ev-end p,
+  .ev-means,
+  .ev-bars {
+    margin: 3px 0;
+  }
+  #ev-end h2 {
+    font-size: 16px;
+  }
+  #ev-end .ev-means b {
+    font-size: 18px;
+  }
+  #ev-end .ev-bars i {
+    height: 5px;
+  }
+  #ev-end .ev-actions button {
+    min-height: 44px;
+  }
+}
+
+@media (max-height: 740px) and (orientation: portrait) {
+  #ev-main .ev-copy {
+    max-height: max(130px, 68dvh - 266px);
+  }
+  #ev-main .ev-stats {
+    line-height: 1.1;
+  }
+  #ev-graph:not(:empty) {
+    display: grid;
+    grid-template-columns: 74px auto;
+    align-items: center;
+    column-gap: 4px;
+  }
+  #ev-graph .ev-tag {
+    grid-column: span 2;
+    letter-spacing: 0;
+  }
+  #ev-graph small {
+    display: none;
+  }
+  #ev-graph b {
+    font-size: 12px;
+  }
+  #ev-detail p {
+    margin: 2px 0;
+    font-size: 12px;
+  }
+  #ev-main #ev-detail {
+    font-size: 12px;
+  }
+  #ev-bottom .ev-actions {
+    gap: 3px;
+  }
+  #ev-bottom .ev-time input {
+    height: 44px;
+  }
+  #ev-main #ev-train {
+    font-size: 12px;
+  }
+}
+@media (max-height: 370px) and (orientation: landscape) {
+  .ev-stats {
+    flex-direction: column;
+    line-height: 1.05;
+    gap: 0;
+  }
+  #ev-main .ev-stats:first-child {
+    width: 158px;
+    margin-left: calc(50% - 79px);
+  }
+  #ev-main .ev-stats b {
+    font-size: 11px;
+  }
+  #ev-main .ev-copy h2 {
+    display: none;
+  }
+  #ev-main .ev-copy {
+    max-height: calc(100dvh - 111px);
+  }
+  #ev-main #ev-detail {
+    padding: 4px;
+    margin-top: 2px;
+  }
+}
+
+@media (max-height: 740px) and (orientation: portrait) {
+  #evolution[data-exam="false"]
+    .ev-copy:has(#ev-graph:not(:empty))
+    #ev-detail
+    div {
+    display: none;
+  }
+  #ev-graph:not(:empty) {
+    grid-template-columns: 99px auto;
+  }
+  #ev-graph svg {
+    height: 29px;
+  }
+}
+/* The opaque player covers the viewport. Avoid blurring an invisible layer every frame. */
+#evolution::backdrop {
+  backdrop-filter: none;
+  background: var(--bg);
+}
+@media (max-height: 370px) and (orientation: landscape) {
+  #ev-end .ev-bars {
+    margin: 0;
+  }
+}

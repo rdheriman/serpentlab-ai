@@ -26,6 +26,19 @@ def check(root: Path) -> None:
     if len(files) != 25 or actual != set(files):
         raise ValueError(f"Unexpected inventory: {sorted(actual ^ set(files))}")
     for name, digest in files.items():
+        if (
+            name == "final.json"
+            and root.resolve() == Path("runs/m05/site/m03").resolve()
+        ):
+            # The public player keeps only the three aggregate fields of M03.
+            original = REFERENCE.with_suffix("") / name
+            assert sha256(original.read_bytes()).hexdigest() == digest
+            full = json.loads(original.read_bytes())
+            fields = ("schema_version", "agents", "paired_best_minus_last")
+            assert json.loads((root / name).read_bytes()) == {
+                k: full[k] for k in fields
+            }
+            digest = "6b501408bacd4ca9600c05382a1eebb6fa1de49922224e17eaf7693987a35adc"
         if sha256((root / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Fingerprint mismatch: {name}")
     payload = {

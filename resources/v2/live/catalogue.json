@@ -1,0 +1,162 @@
+{
+  "agents": {
+    "A6": {
+      "capabilities": {
+        "plan": false,
+        "q": false,
+        "search": true
+      },
+      "encoder": null,
+      "memory": "visits",
+      "model": null,
+      "parameters": {
+        "blocked_cost": 26.0,
+        "budget": 96,
+        "deep": 8,
+        "exit_weight": 0.35,
+        "future_tail": 4.0,
+        "late_budget": 384,
+        "late_fill": 0.75,
+        "manhattan_weight": 0.1,
+        "near": 2,
+        "path_bonus": 3.0,
+        "q_clip": 4.0,
+        "q_weight": 0.65,
+        "repeat_cost": 22.0,
+        "restricted": 0.75,
+        "shallow": 4,
+        "space_weight": 10.0,
+        "tail_bonus": 16.0,
+        "visit_cost": 2.5
+      },
+      "policy": "A6"
+    },
+    "G11000": {
+      "capabilities": {
+        "plan": false,
+        "q": true,
+        "search": false
+      },
+      "encoder": "v1",
+      "memory": "none",
+      "model": "best-11000",
+      "parameters": null,
+      "policy": "A0"
+    },
+    "T4-42-250016-A0": {
+      "capabilities": {
+        "plan": false,
+        "q": true,
+        "search": false
+      },
+      "encoder": "v2",
+      "memory": "none",
+      "model": "T4-42-250016",
+      "parameters": null,
+      "policy": "A0"
+    },
+    "T4-42-250016-Q07": {
+      "capabilities": {
+        "plan": true,
+        "q": true,
+        "search": true
+      },
+      "encoder": "v2",
+      "memory": "route-retry",
+      "model": "T4-42-250016",
+      "parameters": {
+        "budget": 512,
+        "cover_at": 70,
+        "cover_limit": 128,
+        "dense": 50,
+        "dense_stalled": 48,
+        "horizon": 8,
+        "margin": 22,
+        "retry": 8,
+        "stalled": 68,
+        "width": 12
+      },
+      "policy": "Q07"
+    },
+    "T5-42-125024-A0": {
+      "capabilities": {
+        "plan": false,
+        "q": true,
+        "search": false
+      },
+      "encoder": "v2",
+      "memory": "none",
+      "model": "T5-42-125024",
+      "parameters": null,
+      "policy": "A0"
+    },
+    "T5-43-125024-D0": {
+      "capabilities": {
+        "plan": true,
+        "q": true,
+        "search": true
+      },
+      "encoder": "v2",
+      "memory": "visits-route",
+      "model": "T5-43-125024",
+      "parameters": {
+        "cap": 512,
+        "dense": 60,
+        "guard": 45,
+        "interval": 12,
+        "margin": 18,
+        "method": "beam",
+        "trigger": 55
+      },
+      "policy": "D0"
+    }
+  },
+  "board": [
+    15,
+    15
+  ],
+  "encoders": {
+    "v1": 57,
+    "v2": 72
+  },
+  "models": {
+    "T4-42-250016": {
+      "bytes": 114429,
+      "input": "obs",
+      "output": "q_values",
+      "path": "live/T4-42-250016.onnx",
+      "sha256": "0ab3679fe37f5873bb03063d9bafa02ffcaef14f743ff32e3cf3828958de1481",
+      "source": "f93754c546fb1c411b6e3a670fefc31e02509077b912b492fd2eebf9a160379b",
+      "width": 72
+    },
+    "T5-42-125024": {
+      "bytes": 114429,
+      "input": "obs",
+      "output": "q_values",
+      "path": "live/T5-42-125024.onnx",
+      "sha256": "5061fa43ebef1f2935ecf2c0c008d61c0e168a33d5b80ab88fd72ee3ef63d402",
+      "source": "4c35559a7515c2660c63b3cd028b66ab7d1627c493400f8274a5bb90808acb3c",
+      "width": 72
+    },
+    "T5-43-125024": {
+      "bytes": 114429,
+      "input": "obs",
+      "output": "q_values",
+      "path": "live/T5-43-125024.onnx",
+      "sha256": "8109d14b2db5be3b95419202038cab849b4c16535ef91d47ccdf8c9cc28f80ef",
+      "source": "665aaba8045e2d3fdd85ee6155f8d279f78d0a90e5ed91e4161469a14994052e",
+      "width": 72
+    },
+    "best-11000": {
+      "bytes": 97805,
+      "input": "obs",
+      "output": "q_values",
+      "path": "m03/models/best-11000.onnx",
+      "sha256": "43598a4fbd2ee8a2384dcd36bad8d42d3775707efd20369dcbe696c067d47017",
+      "source": "43598a4fbd2ee8a2384dcd36bad8d42d3775707efd20369dcbe696c067d47017",
+      "width": 57
+    }
+  },
+  "rules": "serpentlab-m01-m02a-v1",
+  "schema": 1
+}

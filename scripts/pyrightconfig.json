@@ -1,5 +1,5 @@
 {
-  "include": ["monitor_*.py", "supervision.py", "remise.py"],
+  "include": ["monitor_*.py", "supervision.py", "supervision_v2.py", "remise.py"],
   "pythonVersion": "3.12",
   "typeCheckingMode": "strict",
   "venvPath": "..",

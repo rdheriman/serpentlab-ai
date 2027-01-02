@@ -15,7 +15,7 @@ python3 scripts/integration.py serpentlab:m05
 python3 scripts/report.py
 ```
 
-Le contrôle initial prépare un dossier neuf `runs/m05/site`. Le manifeste `artifacts/m03/v1.sha256` provient des références V1 figées. Les 25 fichiers publics et les sorties ONNX sont vérifiés avant et après compilation. Sur GitHub, les SHA-256 des archives transitent séparément. La CI vérifie les deux archives avant extraction et reteste le site servi en HTTP, sans reconstruction. L’archive Docker et le relevé de parité vérifié par SHA-256 expirent après un jour, le site et le bilan après sept jours.
+Le contrôle initial prépare un dossier neuf `runs/m05/site`. Le manifeste `artifacts/m03/v1.sha256` provient des références V1 figées. Les 25 originaux et les sorties ONNX sont vérifiés. Le site limite final.json aux agrégats validés et vérifie cette projection séparément. Sur GitHub, les SHA-256 des archives transitent séparément. La CI vérifie les deux archives avant extraction et reteste le site servi en HTTP, sans reconstruction. Tous les artefacts expirent après un jour.
 
 Le paquet contient `index.html` et le README du Space à sa racine. Sans URL d’API, le jeu chargé fonctionne localement. Les liens et l’API sont facultatifs dans `config.js`. Renseigner les origines exactes autorisées dans `SERPENTLAB_ORIGINS`, séparées par des virgules. Ne placer aucun secret dans le site.
 

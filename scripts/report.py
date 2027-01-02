@@ -45,6 +45,8 @@ def render() -> str:
         f"- Site · `{digest(out / 'site.tar.gz')}`",
         f"- Image · `{d['image']}` · {d['size_bytes']} octets selon Docker",
         f"- Archive de transfert · `{(out / 'image.sha256').read_text().strip()}`",
+        f"- Contrats HTTP · {d['decisions']['v1']} contrôles V1, "
+        f"{d['decisions']['v2']} V2 dont Détour avec mémoire.",
         f"- Tests réussis · {int(counts['python'])} Python et {int(counts['web'])} Web",
         "- Typage, formatage, compilation, quatre vues et mode hors ligne validés.",
         "",

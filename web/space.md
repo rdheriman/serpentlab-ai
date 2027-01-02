@@ -5,8 +5,8 @@ sdk: static
 
 # SerpentLab AI
 
-Ouvrir `index.html` via HTTP. Le navigateur charge les modèles ONNX, le moteur WASM et les mesures de la V1 depuis ce site. Le jeu chargé reste disponible hors ligne.
+Choisir « Voir l’évolution » pour suivre les générations. Le jeu, les relectures et les décisions utilisent les ressources chargées dans le navigateur. Les terrains personnalisés sont réservés au jeu humain.
 
-La comparaison avec le serveur est facultative. Renseigner uniquement les URL publiques `api`, `repository` et `pipeline` dans `config.js`. Le serveur doit autoriser l’origine exacte du site.
+En pause, « Contrôler le coup V2 » compare une décision à celle du serveur. Son réveil peut prendre du temps. Son indisponibilité laisse la partie intacte.
 
 Les mentions des composants distribués figurent dans `NOTICE.txt`.

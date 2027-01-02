@@ -1,0 +1,53 @@
+{
+  "agents": {
+    "G11000": {
+      "mode": "A0",
+      "weights": "43598a4fbd2ee8a2384dcd36bad8d42d3775707efd20369dcbe696c067d47017",
+      "width": 57
+    },
+    "T4-42-250016-A0": {
+      "mode": "A0",
+      "weights": "f93754c546fb1c411b6e3a670fefc31e02509077b912b492fd2eebf9a160379b",
+      "width": 72
+    },
+    "T4-42-250016-Q07": {
+      "mode": "Q07",
+      "weights": "f93754c546fb1c411b6e3a670fefc31e02509077b912b492fd2eebf9a160379b",
+      "width": 72
+    }
+  },
+  "config": {
+    "budget": 512,
+    "cover_at": 70,
+    "cover_limit": 128,
+    "dense": 50,
+    "dense_stalled": 48,
+    "horizon": 8,
+    "margin": 22,
+    "retry": 8,
+    "stalled": 68,
+    "width": 12
+  },
+  "rules": "serpentlab-m01-m02a-v1",
+  "scenes": {
+    "detour": {
+      "game": "1868f751c8c4c68a1b6708b06c19ec4dc4fbb17befb7267ec91ddc51a615a4b3",
+      "inspection": "20b7610e51d7d30d40731180a40bf3fc0ae51798148ae5bb5d7db8f4f58ac635",
+      "level": "8x1",
+      "seed": 40001
+    },
+    "ouverture": {
+      "game": "0d197cf512a4a09825ac3e1ce48b4e3ddf4bbcb84723810656d51ffa1377d352",
+      "inspection": "092102727d971e3c01d34ba7efd4e99df5f57471e1e65b379b94cfaa37d1f92f",
+      "level": "0x1",
+      "seed": 40001
+    },
+    "poursuite": {
+      "game": "be6dc46c5e2c80e17ebb29e1b4ec41698e8d3f0bbe2b8902ae2eeb9d5d4fe869",
+      "inspection": "a0729f96828d37f1dad0da8682b6469bbc619fccfe5c5971041052280a1c8e2a",
+      "level": "4x3",
+      "seed": 40000
+    }
+  },
+  "version": 1
+}

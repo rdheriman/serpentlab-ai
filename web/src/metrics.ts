@@ -28,7 +28,7 @@ interface Stat {
   reasons?: Reasons;
 }
 interface Final {
-  seeds: number[];
+  seeds?: number[];
   agents: Record<
     string,
     {
@@ -123,7 +123,7 @@ function compare(c: Catalogue, validation: Milestone[], test: Final) {
       ? test.agents[ids[0]].overall.count
       : rows[0] && rows[0].per_level * levels.length;
     const protocol = final
-      ? `Le test final M03 utilise ${test.agents[ids[0]].levels[levels[0]]?.count ?? "—"} parties par niveau, sur les graines ${fmt(test.seeds[0])} à ${fmt(test.seeds[1])}. L’agent uniforme tire ses actions au hasard. G0, réseau non entraîné, est absent de ce test.`
+      ? `Le test final M03 utilise ${test.agents[ids[0]].levels[levels[0]]?.count ?? "—"} parties par niveau${test.seeds ? `, sur les graines ${fmt(test.seeds[0])} à ${fmt(test.seeds[1])}` : ""}. L’agent uniforme tire ses actions au hasard. G0, réseau non entraîné, est absent de ce test.`
       : rows[0]
         ? `Chaque génération joue les mêmes ${rows[0].per_level} scénarios par niveau, à partir de la graine ${fmt(rows[0].first_seed)}. La validation publiée ne détaille ni les pas moyens ni les causes de fin par niveau.`
         : "Données de validation indisponibles.";
@@ -294,7 +294,11 @@ function learning(c: Catalogue, v: Milestone[], training: Training) {
        fmt(r.transitions),
        ...levels.map((l) => fmt(r.averages[l], 2)),
        score(r.mean),
-       model ? name(model, c) : "Non exporté",
+       model
+         ? import.meta.env?.MODE === "evolution"
+           ? `<button class="flat" data-card="${model.model_id === c.aliases.best ? "G11000" : model.model_id}">${name(model, c)} · Fiche</button>`
+           : name(model, c)
+         : "Non exporté",
      ];
    }),
  )}</details>

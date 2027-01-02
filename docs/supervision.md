@@ -60,3 +60,7 @@ python3 scripts/remise.py
 
 Ouvrir `runs/m07bis/delivery/index.html` ou `runs/m07bis/fiche-A4.pdf`.
 Les preuves de `runs/m07/` restent intactes.
+
+## Paire V2
+
+Les commandes M07 visent la référence historique V1. Pour la V2, placer le manifeste extrait du paquet Actions à côté de son reçu. Depuis un clone disposant de l’historique, lancer ponctuellement `python3 scripts/supervision_v2.py chemin/vers/deployment.json`. Le contrôle distingue main, publication, révision du Space et identité déclarée du déploiement Render. Confirmer séparément cet identifiant dans Render. Un délai de santé ne prouve pas une veille. Aucun sondage récurrent.
